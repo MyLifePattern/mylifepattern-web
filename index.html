@@ -11,113 +11,71 @@
             padding: 0;
         }
         body {
+            /* همان گرادینت اصلی */
             background: linear-gradient(135deg, #6a11cb, #2575fc);
             color: #ffffff;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             align-items: center;
-            padding: 40px 20px;
-        }
-        .header {
             text-align: center;
-            margin-bottom: 50px;
+            padding: 20px;
+        }
+        .hero-container {
+            max-width: 800px;
         }
         h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-size: 3.5rem; /* بزرگتر شدن عنوان */
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
         }
         p.subtitle {
-            font-size: 1.1rem;
-            opacity: 0.8;
+            font-size: 1.5rem; /* بزرگتر شدن زیرعنوان */
+            margin-bottom: 40px;
+            opacity: 0.9;
         }
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            width: 100%;
-            max-width: 1100px;
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            transition: transform 0.3s ease, background 0.3s ease;
+        .btn-main {
+            background-color: #ffffff;
+            color: #6a11cb;
+            padding: 18px 45px; /* بزرگتر شدن دکمه */
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
             cursor: pointer;
             text-decoration: none;
-            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
         }
-        .card:hover {
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.2);
-        }
-        .icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            display: block;
-        }
-        .card h2 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-        }
-        .card p {
-            font-size: 0.9rem;
-            opacity: 0.7;
+        .btn-main:hover {
+            transform: scale(1.05); /* افکت بزرگنمایی ملایم */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
         }
         footer {
-            margin-top: auto;
-            padding: 40px 0 20px 0;
-            font-size: 0.8rem;
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.9rem;
             opacity: 0.6;
+        }
+
+        /* برای موبایل فونت‌ها کمی کوچک‌تر شوند */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            p.subtitle { font-size: 1.2rem; }
+            .btn-main { padding: 15px 35px; font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
+    <div class="hero-container">
         <h1>MyLifePattern</h1>
         <p class="subtitle">Discover the patterns that shape your life.</p>
-    </div>
-
-    <div class="grid-container">
-        <!-- Category 1 -->
-        <a href="#" class="card">
-            <span class="icon">🧠</span>
-            <h2>Personality</h2>
-            <p>Explore your traits and psychological patterns.</p>
-        </a>
-
-        <!-- Category 2 -->
-        <a href="#" class="card">
-            <span class="icon">💼</span>
-            <h2>Career & Skills</h2>
-            <p>Unlock your professional potential.</p>
-        </a>
-
-        <!-- Category 3 -->
-        <a href="#" class="card">
-            <span class="icon">❤️</span>
-            <h2>Relationships</h2>
-            <p>Understand your social dynamics.</p>
-        </a>
-
-        <!-- Category 4 -->
-        <a href="#" class="card">
-            <span class="icon">🧘</span>
-            <h2>Mental Health</h2>
-            <p>Manage stress and emotional well-being.</p>
-        </a>
-
-        <!-- Category 5 -->
-        <a href="#" class="card">
-            <span class="icon">🚀</span>
-            <h2>Daily Habits</h2>
-            <p>Optimize your routine and productivity.</p>
-        </a>
+        <a href="#" class="btn-main">Read Me</a>
     </div>
 
     <footer>

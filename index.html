@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyLifePattern - Discover Your Patterns</title>
+    <title>My Life Pattern</title>
     <style>
         * {
             box-sizing: border-box;
@@ -11,171 +11,160 @@
             padding: 0;
         }
         body {
-            background: linear-gradient(135deg, #1a1a2e, #16213e); /* پس‌زمینه تیره و عمیق برای جلوه بیشتر */
+            /* بنفش جون‌دارتر و زنده‌تر */
+            background: linear-gradient(135deg, #7b2cbf, #3a0ca3);
             color: #ffffff;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
+            justify-content: space-between;
+            padding: 50px 20px;
+            overflow-x: hidden;
         }
 
         .hero-section {
-            margin-bottom: 60px;
+            text-align: center;
+            max-width: 800px;
+            margin-top: 40px;
         }
 
         h1 {
-            font-size: 4rem; /* بسیار بزرگ */
-            font-weight: 900;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, #fff, #a29bfe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
         }
 
         .subtitle {
-            font-size: 2rem; /* شعار بسیار بزرگ */
-            font-weight: 300;
+            font-size: 1.25rem;
             opacity: 0.9;
-            margin-bottom: 40px;
-            letter-spacing: 1px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
+        /* دکمه با هاله رنگی در حالت هاور */
         .btn-main {
-            background-color: #feca57; /* زرد درخشان */
-            color: #2d3436; /* متن تیره برای خوانایی */
-            padding: 18px 50px;
-            font-size: 1.4rem;
-            font-weight: 800;
+            background-color: #ffd166;
+            color: #1d3557;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
             text-decoration: none;
-            border-radius: 50px;
+            border-radius: 40px;
             display: inline-block;
-            box-shadow: 0 10px 30px rgba(254, 202, 87, 0.4);
             transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
         .btn-main:hover {
-            transform: scale(1.1);
-            background-color: #ffde7d;
-            box-shadow: 0 15px 40px rgba(254, 202, 87, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(255, 209, 102, 0.8); /* هاله رنگی دور دکمه */
         }
 
-        /* استایل کارت‌های فانتزی و گرافیکی */
-        .grid-container {
+        /* کانتینر ۴ کارت */
+        .cards-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
             width: 100%;
             max-width: 1100px;
-            margin-top: 80px;
+            margin-top: 60px;
+            margin-bottom: 40px;
         }
 
+        /* استایل کارت‌ها شبيه به طرح شما */
         .card {
-            position: relative;
-            padding: 30px;
-            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #2b2d42;
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
             text-decoration: none;
-            color: white;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            /* ایجاد حالت شیشه‌ای و گرافیکی */
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 220px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: all 0.35s ease;
+            position: relative;
         }
 
+        /* افکت حرکت به بالا و هاله رنگی دور کارت هنگام هاور */
         .card:hover {
-            transform: translateY(-15px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-        }
-
-        /* ایجاد لایه رنگی فانتزی پشت کارت‌ها */
-        .card::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-            z-index: -1;
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(255, 209, 102, 0.6), 0 0 20px rgba(255, 255, 255, 0.5);
         }
 
         .card-icon {
-            font-size: 3.5rem;
+            font-size: 2.8rem;
             margin-bottom: 15px;
-            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
         }
 
-        .card h2 {
-            font-size: 1.6rem;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            font-size: 0.9rem;
-            opacity: 0.7;
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d3557;
         }
 
         footer {
-            margin-top: auto;
-            padding: 40px 0;
-            font-size: 0.8rem;
-            opacity: 0.5;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 20px;
         }
 
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            .subtitle { font-size: 1.4rem; }
-            .grid-container { grid-template-columns: 1fr 1fr; }
+        /* ریسپانسیو برای تبلت و موبایل */
+        @media (max-width: 900px) {
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
-        @media (max-width: 480px) {
-            .grid-container { grid-template-columns: 1fr; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1rem; }
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- بخش بالایی (Hero) -->
     <div class="hero-section">
         <h1>My Life Pattern</h1>
-        <p class="subtitle">Discover the patterns that shape your life.</p>
-        <a href="#" class="btn-main">Read Me</a>
+        <p class="subtitle">Discover the patterns that shape your life, awareness, career, wellbeing, and relationships.</p>
+        <a href="#categories" class="btn-main">Read Me</a>
     </div>
 
-    <div class="grid-container">
+    <!-- ۴ کارت اصلی دقیقاً مطابق درخواست -->
+    <div class="cards-container" id="categories">
         <a href="#" class="card">
             <span class="card-icon">🧠</span>
-            <h2>Personality</h2>
-            <p>Discover your true self.</p>
+            <h3>Self-Awareness</h3>
         </a>
         <a href="#" class="card">
             <span class="card-icon">💼</span>
-            <h2>Career</h2>
-            <p>Unlock your potential.</p>
+            <h3>Career</h3>
         </a>
         <a href="#" class="card">
-            <span class="card-icon">❤️</span>
-            <h2>Relationships</h2>
-            <p>Understand your connections.</p>
+            <span class="card-icon">🤝</span>
+            <h3>Relationships</h3>
         </a>
         <a href="#" class="card">
-            <span class="card-icon">🧘</span>
-            <h2>Mental Health</h2>
-            <p>Find your inner peace.</p>
-        </a>
-        <a href="#" class="card">
-            <span class="card-icon">🚀</span>
-            <h2>Daily Habits</h2>
-            <p>Optimize your life.</p>
+            <span class="card-icon">☀️</span>
+            <h3>Wellbeing</h3>
         </a>
     </div>
 
     <footer>
-        &copy; 2026 MyLifePattern. All rights reserved.
+        &copy; 2026 My Life Pattern. All rights reserved.
     </footer>
 
 </body>

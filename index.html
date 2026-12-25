@@ -11,155 +11,168 @@
             padding: 0;
         }
         body {
-            /* بنفش جون‌دارتر و زنده‌تر */
-            background: linear-gradient(135deg, #7b2cbf, #3a0ca3);
+            /* بنفش زنده و پررنگ مطابق درخواست */
+            background: linear-gradient(135deg, #8a2be2, #4b0082);
             color: #ffffff;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: system-ui, -apple-system, sans-serif;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            text-align: left;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            opacity: 0.85;
+            max-width: 500px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* دکمه با هاله نورانی در هاور */
+        .btn-read {
+            background-color: #7b68ee;
+            color: #ffffff;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-read:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.8); /* هاله رنگی دور دکمه */
+            background-color: #6a5acd;
+        }
+
+        /* بخش کارت‌های گرافیکی و فانتزی پایین صفحه */
+        .cards-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        /* استایل کارت‌های فانتزی شبیه عکس (لبه‌های منحنی و طرح خاص) */
+        .card {
+            background: #f8f5ff;
+            color: #2b2d42;
+            width: 220px;
+            height: 320px;
+            border-radius: 25px 25px 40px 40px;
+            padding: 25px 15px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 50px 20px;
-            overflow-x: hidden;
-        }
-
-        .hero-section {
-            text-align: center;
-            max-width: 800px;
-            margin-top: 40px;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            letter-spacing: -0.5px;
-        }
-
-        .subtitle {
-            font-size: 1.25rem;
-            opacity: 0.9;
-            margin-bottom: 30px;
-            line-height: 1.6;
-            max-width: 650px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* دکمه با هاله رنگی در حالت هاور */
-        .btn-main {
-            background-color: #ffd166;
-            color: #1d3557;
-            padding: 14px 40px;
-            font-size: 1.1rem;
-            font-weight: 700;
             text-decoration: none;
-            border-radius: 40px;
-            display: inline-block;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-
-        .btn-main:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 25px rgba(255, 209, 102, 0.8); /* هاله رنگی دور دکمه */
-        }
-
-        /* کانتینر ۴ کارت */
-        .cards-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            width: 100%;
-            max-width: 1100px;
-            margin-top: 60px;
-            margin-bottom: 40px;
-        }
-
-        /* استایل کارت‌ها شبيه به طرح شما */
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            color: #2b2d42;
-            border-radius: 20px;
-            padding: 25px 20px;
-            text-align: center;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 220px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            transition: all 0.35s ease;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
             position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.8);
         }
 
         /* افکت حرکت به بالا و هاله رنگی دور کارت هنگام هاور */
         .card:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 15px 35px rgba(255, 209, 102, 0.6), 0 0 20px rgba(255, 255, 255, 0.5);
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 45px rgba(255, 209, 102, 0.7), 0 0 25px rgba(255, 255, 255, 0.9);
+            border-color: #ffd166;
         }
 
-        .card-icon {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
+        .card-graphic {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
         }
 
-        .card h3 {
-            font-size: 1.2rem;
+        .card-title {
+            font-size: 1.1rem;
             font-weight: 700;
-            color: #1d3557;
+            color: #2b2d42;
+            text-align: center;
+            font-family: cursive, sans-serif; /* حالت دست‌نویس */
+            margin-bottom: 10px;
         }
 
         footer {
-            font-size: 0.85rem;
-            opacity: 0.7;
-            margin-top: 20px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            margin-top: 30px;
         }
 
-        /* ریسپانسیو برای تبلت و موبایل */
         @media (max-width: 900px) {
-            .cards-container {
-                grid-template-columns: repeat(2, 1fr);
+            .cards-wrapper {
+                gap: 15px;
+            }
+            .card {
+                width: 45%;
+                height: 280px;
             }
         }
 
         @media (max-width: 600px) {
-            h1 { font-size: 2.5rem; }
-            .subtitle { font-size: 1rem; }
-            .cards-container {
-                grid-template-columns: 1fr;
+            h1 { font-size: 2.2rem; }
+            .card {
+                width: 100%;
+                max-width: 280px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- بخش بالایی (Hero) -->
-    <div class="hero-section">
-        <h1>My Life Pattern</h1>
-        <p class="subtitle">Discover the patterns that shape your life, awareness, career, wellbeing, and relationships.</p>
-        <a href="#categories" class="btn-main">Read Me</a>
+    <div class="hero">
+        <h1>Discover the patterns<br>that shape your life.</h1>
+        <p class="hero-desc">Understand patterns in self-awareness, career, wellbeing, and relationships.</p>
+        <a href="#" class="btn-read">Read Me</a>
     </div>
 
-    <!-- ۴ کارت اصلی دقیقاً مطابق درخواست -->
-    <div class="cards-container" id="categories">
+    <!-- ۴ کارت گرافیکی دقیقاً مشابه عکس با افکت هاله و حرکت -->
+    <div class="cards-wrapper">
         <a href="#" class="card">
-            <span class="card-icon">🧠</span>
-            <h3>Self-Awareness</h3>
+            <div class="card-graphic">🧠</div>
+            <div class="card-title">Self-Awareness</div>
         </a>
         <a href="#" class="card">
-            <span class="card-icon">💼</span>
-            <h3>Career</h3>
+            <div class="card-graphic">🌱</div>
+            <div class="card-title">Career</div>
         </a>
         <a href="#" class="card">
-            <span class="card-icon">🤝</span>
-            <h3>Relationships</h3>
+            <div class="card-graphic">👥</div>
+            <div class="card-title">Relationships</div>
         </a>
         <a href="#" class="card">
-            <span class="card-icon">☀️</span>
-            <h3>Wellbeing</h3>
+            <div class="card-graphic">☀️</div>
+            <div class="card-title">Wellbeing</div>
         </a>
     </div>
 

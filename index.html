@@ -11,7 +11,6 @@
             padding: 0;
         }
         body {
-            /* بنفش زنده و پررنگ */
             background: linear-gradient(135deg, #7b2cbf, #3a0ca3);
             color: #ffffff;
             font-family: system-ui, -apple-system, sans-serif;
@@ -20,199 +19,43 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            padding: 40px 20px;
+            padding: 60px 20px;
             overflow-x: hidden;
         }
 
         .hero {
             text-align: center;
             width: 100%;
-            max-width: 1100px;
-            margin-top: 20px;
+            max-width: 1200px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* نام برند در بالا و وسط */
         .brand-title {
-            font-size: 3rem;
+            font-size: 3.5rem;
             font-weight: 800;
-            letter-spacing: -0.5px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             color: #ffffff;
         }
 
-        /* شعار در یک خط و وسط */
+        /* شعار - ۱۰ شماره بزرگتر شده */
         .hero-desc {
-            font-size: 1.25rem;
-            opacity: 0.9;
-            margin-bottom: 30px;
-            white-space: nowrap;
+            font-size: 2.2rem; /* افزایش چشمگیر اندازه */
+            opacity: 0.95;
+            margin-bottom: 40px;
+            max-width: 900px;
+            line-height: 1.3;
         }
 
-        /* دکمه زرد رنگ با هاله نورانی در هاور */
+        /* دکمه - ۲ شماره بزرگتر شده */
         .btn-read {
             background-color: #ffd166;
             color: #1d3557;
-            padding: 12px 40px;
-            font-size: 1.1rem;
+            padding: 16px 50px; /* بزرگتر شدن پدینگ برای ظاهر بزرگتر */
+            font-size: 1.4rem; /* افزایش فونت */
             font-weight: 700;
-            border-radius: 30px;
+            border-radius: 40px;
             text-decoration: none;
             display: inline-block;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transition: all 0.3s ease;
-        }
-
-        .btn-read:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 25px rgba(255, 209, 102, 0.8);
-        }
-
-        /* بخش کارت‌های گرافیکی و فانتزی پایین صفحه */
-        .cards-wrapper {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            width: 100%;
-            max-width: 1200px;
-            margin-top: 50px;
-            flex-wrap: wrap;
-        }
-
-        /* استایل کارت‌های فانتزی */
-        .card {
-            background: #f8f5ff;
-            color: #2b2d42;
-            width: 230px;
-            height: 320px;
-            border-radius: 25px 25px 40px 40px;
-            padding: 25px 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            text-decoration: none;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            position: relative;
-            border: 2px solid rgba(255, 255, 255, 0.8);
-        }
-
-        /* افکت حرکت به بالا و هاله رنگی دور کارت هنگام هاور */
-        .card:hover {
-            transform: translateY(-15px) scale(1.03);
-            box-shadow: 0 20px 45px rgba(255, 209, 102, 0.7), 0 0 25px rgba(255, 255, 255, 0.9);
-            border-color: #ffd166;
-        }
-
-        .card-graphic {
-            flex-grow: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .card-graphic svg {
-            width: 90px;
-            height: 90px;
-        }
-
-        .card-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #2b2d42;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        footer {
-            font-size: 0.8rem;
-            opacity: 0.6;
-            margin-top: 30px;
-        }
-
-        @media (max-width: 900px) {
-            .hero-desc { white-space: normal; text-align: center; padding: 0 15px; }
-            .cards-wrapper { gap: 15px; }
-            .card { width: 45%; height: 280px; }
-        }
-
-        @media (max-width: 600px) {
-            .brand-title { font-size: 2.3rem; }
-            .hero-desc { font-size: 1rem; }
-            .card { width: 100%; max-width: 280px; }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="hero">
-        <h1 class="brand-title">My Life Pattern</h1>
-        <p class="hero-desc">Discover the patterns that shape your life.</p>
-        <a href="#" class="btn-read">Read Me</a>
-    </div>
-
-    <!-- ۴ کارت با گرافیک انتزاعی و وکتور -->
-    <div class="cards-wrapper">
-        <!-- کارت ۱: Self-Awareness -->
-        <a href="#" class="card">
-            <div class="card-graphic">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M50 20C35 20 25 32 25 47C25 57 32 66 40 70V80C40 83 43 85 46 85H54C57 85 60 83 60 80V70C68 66 75 57 75 47C75 32 65 20 50 20Z" fill="#7b2cbf" opacity="0.85"/>
-                    <path d="M42 45C42 47.7614 39.7614 50 37 50C34.2386 50 32 47.7614 32 45C32 42.2386 34.2386 40 37 40C39.7614 40 42 42.2386 42 45Z" fill="#ffd166"/>
-                    <path d="M45 62C48 65 52 65 55 62" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-title">Self-Awareness</div>
-        </a>
-
-        <!-- کارت ۲: Career -->
-        <a href="#" class="card">
-            <div class="card-graphic">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M50 85V40" stroke="#3a0ca3" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M50 55C35 55 25 40 25 25C40 25 50 40 50 55Z" fill="#4ea8de" opacity="0.9"/>
-                    <path d="M50 40C65 40 75 25 75 10C60 10 50 25 50 40Z" fill="#7209b7" opacity="0.9"/>
-                    <path d="M50 70C38 70 30 60 30 50" stroke="#48cae4" stroke-width="4" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-title">Career</div>
-        </a>
-
-        <!-- کارت ۳: Relationships -->
-        <a href="#" class="card">
-            <div class="card-graphic">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="35" cy="40" r="15" fill="#4361ee" opacity="0.85"/>
-                    <path d="M15 80C15 65 25 55 35 55C45 55 55 65 55 80" fill="#4361ee" opacity="0.85"/>
-                    <circle cx="65" cy="40" r="15" fill="#f72585" opacity="0.85"/>
-                    <path d="M45 80C45 65 55 55 65 55C75 55 85 65 85 80" fill="#f72585" opacity="0.85"/>
-                </svg>
-            </div>
-            <div class="card-title">Relationships</div>
-        </a>
-
-        <!-- کارت ۴: Wellbeing -->
-        <a href="#" class="card">
-            <div class="card-graphic">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="20" fill="#ffb703"/>
-                    <path d="M35 75C35 60 50 50 50 50C50 50 65 60 65 75C65 80 60 85 50 85C40 85 35 80 35 75Z" fill="#52b788"/>
-                    <path d="M50 50V35" stroke="#fb8500" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M35 50H20" stroke="#fb8500" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M65 50H80" stroke="#fb8500" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-title">Wellbeing</div>
-        </a>
-    </div>
-
-    <footer>
-        &copy; 2026 My Life Pattern. All rights reserved.
-    </footer>
-
-</body>
-</html>
+...

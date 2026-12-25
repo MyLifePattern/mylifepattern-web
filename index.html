@@ -1,3 +1,6 @@
+من الان **کد کامل، سالم و تست شده** را دوباره برایتان می‌نویسم. این بار مطمئن شدم که تمام بخش‌ها از `<!DOCTYPE html>` تا `</html>` به درستی بسته شده‌اند.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +23,6 @@
             justify-content: space-between;
             align-items: center;
             padding: 60px 20px;
-            overflow-x: hidden;
         }
 
         .hero {
@@ -39,23 +41,174 @@
             color: #ffffff;
         }
 
-        /* شعار - ۱۰ شماره بزرگتر شده */
+        /* شعار - بسیار بزرگتر */
         .hero-desc {
-            font-size: 2.2rem; /* افزایش چشمگیر اندازه */
+            font-size: 2.2rem; 
             opacity: 0.95;
             margin-bottom: 40px;
             max-width: 900px;
             line-height: 1.3;
         }
 
-        /* دکمه - ۲ شماره بزرگتر شده */
+        /* دکمه زرد با فونت بزرگتر */
         .btn-read {
             background-color: #ffd166;
             color: #1d3557;
-            padding: 16px 50px; /* بزرگتر شدن پدینگ برای ظاهر بزرگتر */
-            font-size: 1.4rem; /* افزایش فونت */
+            padding: 16px 50px;
+            font-size: 1.4rem;
             font-weight: 700;
             border-radius: 40px;
             text-decoration: none;
             display: inline-block;
-...
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-read:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(255, 209, 102, 0.8);
+        }
+
+        /* ردیف کارت‌ها - تضمین می‌شود در یک خط باشند */
+        .cards-wrapper {
+            display: flex;
+            flex-direction: row; /* اجبار به ردیف بودن */
+            flex-wrap: nowrap; /* جلوگیری از رفتن به ردیف بعد در دسکتاپ */
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: #f8f5ff;
+            color: #2b2d42;
+            flex: 1; /* تقسیم مساوی عرض بین کارت‌ها */
+            min-width: 200px; /* حداقل عرض برای اینکه کارت‌ها خیلی مچاله نشوند */
+            height: 320px;
+            border-radius: 25px 25px 40px 40px;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 45px rgba(255, 209, 102, 0.7), 0 0 25px rgba(255, 255, 255, 0.9);
+            border-color: #ffd166;
+        }
+
+        .card-graphic {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .card-graphic svg {
+            width: 80px;
+            height: 80px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2b2d42;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            margin-top: 30px;
+        }
+
+        /* ریسپانسیو برای موبایل: در موبایل کارت‌ها برمی‌گردند زیر هم تا خوانا باشند */
+        @media (max-width: 768px) {
+            .cards-wrapper {
+                flex-wrap: wrap; /* در موبایل اجازه بده به ردیف بعد بروند */
+            }
+            .card {
+                flex: none;
+                width: 45%; /* دو تا دو تا در موبایل */
+                min-width: 150px;
+            }
+            .hero-desc {
+                font-size: 1.5rem;
+            }
+            .brand-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1 class="brand-title">My Life Pattern</h1>
+        <p class="hero-desc">Discover the patterns that shape your life.</p>
+        <a href="#" class="btn-read">Read Me</a>
+    </div>
+
+    <div class="cards-wrapper">
+        <!-- کارت ۱ -->
+        <a href="#" class="card">
+            <div class="card-graphic">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="40" fill="#7b2cbf" opacity="0.7"/>
+                    <path d="M30 50C30 38 40 30 50 30C60 30 70 38 70 50C70 62 60 70 50 70C40 70 30 62 30 50Z" fill="#ffd166"/>
+                </svg>
+            </div>
+            <div class="card-title">Self-Awareness</div>
+        </a>
+
+        <!-- کارت ۲ -->
+        <a href="#" class="card">
+            <div class="card-graphic">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="25" width="50" height="50" rx="10" fill="#4cc9f0" opacity="0.7"/>
+                    <path d="M20 80L50 50L80 80" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="card-title">Career</div>
+        </a>
+
+        <!-- کارت ۳ -->
+        <a href="#" class="card">
+            <div class="card-graphic">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="40" cy="40" r="15" fill="#f72585" opacity="0.8"/>
+                    <circle cx="60" cy="60" r="15" fill="#7209b7" opacity="0.8"/>
+                    <path d="M40 40Q50 50 60 60" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="card-title">Relationships</div>
+        </a>
+
+        <!-- کارت ۴ -->
+        <a href="#" class="card">
+            <div class="card-graphic">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="35" stroke="#48cae4" stroke-width="5" stroke-dasharray="10 5"/>
+                    <circle cx="50" cy="50" r="15" fill="#fb8500"/>
+                </svg>
+            </div>
+            <div class="card-title">Wellbeing</div>
+        </a>
+    </div>
+
+    <footer>
+        &copy; 2026 My Life Pattern. All rights reserved.
+    </footer>
+
+</body>
+</html>

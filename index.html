@@ -7,7 +7,8 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: #ffffff; /* برگشت به رنگ اصلی شما */
+            /* تغییر به بنفش ملایم و متمایل به خاکستری */
+            background-color: #f0ebf8; 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             flex-direction: column;
@@ -44,21 +45,23 @@
             color: #6c5ce7;
             margin-bottom: 30px;
         }
-        /* دکمه اصلی شما با همان استایل درخشش */
+
+        /* تغییر رنگ دکمه Read Me به زرد */
         .read-me-btn {
             display: inline-block;
             padding: 12px 35px;
-            background: #4b0082;
-            color: white;
+            background: #ffce00; /* رنگ زرد */
+            color: #4b0082; /* متن تیره روی زرد برای خوانایی بهتر */
             text-decoration: none;
             border-radius: 50px;
             font-weight: bold;
-            box-shadow: 0 0 15px rgba(75, 0, 130, 0.3);
+            box-shadow: 0 0 15px rgba(255, 206, 0, 0.4);
             transition: 0.3s;
         }
         .read-me-btn:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(75, 0, 130, 0.5);
+            box-shadow: 0 0 25px rgba(255, 206, 0, 0.6);
+            background: #ffd700;
         }
 
         .categories-container {
@@ -89,7 +92,6 @@
             color: #4b0082;
         }
 
-        /* بخش حق امتیاز */
         footer {
             margin-top: auto;
             padding: 40px 20px;
@@ -109,7 +111,6 @@
 
     <nav>
         <a href="index.html">Home</a>
-        <!-- اضافه شده -->
         <a href="how-it-works.html">How it Works</a>
     </nav>
 

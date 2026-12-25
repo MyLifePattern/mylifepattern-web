@@ -11,103 +11,44 @@
             padding: 0;
         }
         body {
-            /* بنفش بسیار کمرنگ و ملایم برای متن */
-            background: #f3e8ff; 
+            /* بنفش بسیار کمرنگ و ملایم */
+            background-color: #f8f4ff; 
             color: #2d3436;
-            font-family: system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 50px 20px;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 750px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.5); /* پس‌زمینه نیمه‌شفاف برای خوانایی بهتر */
-            padding: 40px;
+            background: #ffffff;
+            padding: 50px;
             border-radius: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
-
-        h1, h2 {
-            color: #4b0082; /* بنفش تیره برای تیترها */
-            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(75, 0, 130, 0.05);
         }
 
         h1 {
+            color: #4b0082;
             font-size: 2.5rem;
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
         h2 {
-            font-size: 1.8rem;
-            margin-top: 40px;
-            border-bottom: 2px solid #dcd0ff;
-            display: inline-block;
-            padding-bottom: 5px;
-        }
-
-        p, li {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            color: #444;
-        }
-
-        ul {
-            margin-left: 20px;
-            margin-bottom: 30px;
-        }
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        /* فاصله بیشتر برای جمله پایانی */
-        .closing-statement {
-            margin-top: 60px;
-            font-style: italic;
-            font-size: 1.3rem;
-            text-align: center;
             color: #6c5ce7;
-            font-weight: 500;
-        }
-
-        /* دکمه بازگشت */
-        .btn-back {
+            font-size: 1.6rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #efecff;
             display: inline-block;
-            margin-top: 40px;
-            padding: 12px 30px;
-            background-color: #4b0082;
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: 600;
-            transition: all 0.3s ease;
         }
 
-        .btn-back:hover {
-            background-color: #6c5ce7;
-            transform: scale(1.05);
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 2rem; }
-            h2 { font-size: 1.5rem; }
-            .container { padding: 20px; }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
-        <h1>How it Works</h1>
-
-        <!-- بخش اول -->
-        <section>
-            <h2>Our Mission</h2>
-            <p><strong>Why We Exist</strong></p>
-            <p>We believe that every individual possesses a unique pattern of behavior, thought, and emotion. The mission of <strong>My Life Pattern</strong>...
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+...

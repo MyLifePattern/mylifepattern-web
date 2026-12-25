@@ -7,7 +7,7 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: #ffffff; /* برگشت به سفید */
+            background-color: #ffffff;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             flex-direction: column;
@@ -44,7 +44,6 @@
             color: #6c5ce7;
             margin-bottom: 30px;
         }
-        /* دکمه Read Me با حالت درخشش قبلی */
         .read-me-btn {
             display: inline-block;
             padding: 12px 35px;
@@ -72,27 +71,31 @@
         .category-card {
             background: white;
             width: 220px;
+            padding: 30px 20px;
             border-radius: 20px;
             text-align: center;
             text-decoration: none;
             color: #2d3436;
             transition: all 0.3s ease;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            overflow: hidden; /* برای اینکه عکس از لبه‌ها بیرون نزند */
         }
         .category-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 15px 30px rgba(108, 92, 231, 0.2);
         }
-        /* استایل عکس در کارت */
-        .category-card img {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-        }
         .category-card h3 {
-            margin: 15px 0;
+            margin-top: 15px;
             color: #4b0082;
+        }
+
+        /* استایل بخش حق امتیاز در پایین صفحه */
+        footer {
+            margin-top: auto; /* باعث می‌شود همیشه به پایین‌ترین نقطه صفحه بچسبد */
+            padding: 40px 20px;
+            color: #95a5a6;
+            font-size: 0.9rem;
+            text-align: center;
+            width: 100%;
         }
 
         @media (max-width: 850px) {
@@ -105,7 +108,6 @@
 
     <nav>
         <a href="index.html">Home</a>
-        <!-- لینک به صفحه دوم -->
         <a href="how-it-works.html">How it Works</a>
     </nav>
 
@@ -116,27 +118,23 @@
     </div>
 
     <div class="categories-container">
-        <!-- نکته: در قسمت src آدرس عکس‌های خودتان را قرار دهید -->
         <a href="#" class="category-card">
-            <img src="path_to_your_image_1.webp" alt="Self-Awareness">
             <h3>Self-Awareness</h3>
         </a>
-        
         <a href="#" class="category-card">
-            <img src="path_to_your_image_2.webp" alt="Career">
             <h3>Career</h3>
         </a>
-        
         <a href="#" class="category-card">
-            <img src="path_to_your_image_3.webp" alt="Relationships">
             <h3>Relationships</h3>
         </a>
-        
         <a href="#" class="category-card">
-            <img src="path_to_your_image_4.webp" alt="Wellbeing">
             <h3>Wellbeing</h3>
         </a>
     </div>
+
+    <footer>
+        &copy; 2026 Meysam Beheshti. All rights reserved.
+    </footer>
 
 </body>
 </html>

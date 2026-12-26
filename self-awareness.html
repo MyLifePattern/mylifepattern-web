@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Awareness Assessments | My Life Pattern</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6c23e9 0%, #3b148c 50%, #1a0842 100%);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-dim: #cccccc;
+            --accent-yellow: #ffce00;
+            
+            /* Badge Colors */
+            --color-free: #2ecc71;
+            --color-premium: #f1c40f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            /* Using a desaturated/darker version of the main gradient for the category page */
+            background: linear-gradient(135deg, #2d0e6b 0%, #1a0842 50%, #0a041a 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+        .breadcrumb a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .breadcrumb a:hover {
+            color: var(--accent-yellow);
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        header p {
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        .trust-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-yellow);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Grid System */
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        /* Card Design */
+        .test-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .test-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* The Price/Status Badge */
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            left: -35px; /* Slanted look */
+            padding: 5px 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transform: rotate(-45deg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .badge-free { background-color: var(--color-free); color: #fff; }
+        .badge-premium { background-color: var(--color-premium); color: #000; }
+
+        .test-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .test-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .test-card p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .test-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .btn-start {
+            display: block;
+            text-align: center;
+            background: var(--text-main);
+            color: #1a0842;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-start:hover {
+            background: var(--accent-yellow);
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .test-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <a href="index.html">Home</a> &gt; Self-Awareness
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <h1>Self-Awareness Assessments</h1>
+        <p>Explore the depths of your psyche. Our assessments use scientifically validated instruments to provide deep insights into your personality and mental patterns.</p>
+        <div class="trust-badge">
+            ✓ Academically Validated & PDF Reports Available
+        </div>
+    </header>
+
+    <!-- Test Grid -->
+    <div class="test-grid">
+        
+        <!-- Free Test Card -->
+        <div class="test-card">
+            <div class="status-badge badge-free">Free</div>
+            <div class="test-icon">🧠</div>
+            <h3>Concept Clarity Check</h3>
+            <p>A quick assessment to gauge how clearly you perceive your own identity and core beliefs.</p>
+            <div class="test-meta">
+                <span>⏱ 3 Min</span>
+                <span>📝 12 Questions</span>
+            </div>
+            <a href="tests/concept-clarity.html" class="btn-start">Start Free Test</a>
+        </div>
+
+        <!-- Premium Test Card 1 -->
+        <div class="test-card">
+            <div class="status-badge badge-premium">$0.30</div>
+            <div class="test-icon">🔍</div>
+            <h3>Deep Introspection Inventory</h3>
+            <p>A comprehensive analysis of your cognitive processing and emotional self-awareness patterns.</p>
+            <div class="test-meta">
+                <span>⏱ 7 Min</span>
+                <span>📝 25 Questions</span>
+            </div>
+            <a href="tests/introspection-inventory.html" class="btn-start">Unlock Full Test</a>
+        </div>
+
+        <!-- Premium Test Card 2 -->
+        <div class="test-card">
+            <div class="status-badge badge-premium">$0.40</div>
+            <div class="test-icon">🎭</div>
+            <h3>Personality Dimension Map</h3>
+            <p>Mapping your traits against the Big Five dimensions to understand your social and internal world.</p>
+            <div class="test-meta">
+                <span>⏱ 10 Min</span>
+                <span>📝 40 Questions</span>
+            </div>
+            <a href="tests/personality-map.html" class="btn-start">Unlock Full Test</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Meysam Beheshti. All rights reserved.</p>
+    </footer>
+</div>
+
+</body>
+</html>

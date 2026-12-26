@@ -8,18 +8,19 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            /* بنفش بسیار تیره و عمیق (نه مشکی مطلق) */
-            background-color: #120b1a; 
+            /* گرادیانت پویا و زنده دقیقاً مطابق تصویر ارسالی شما */
+            background: linear-gradient(135deg, #6c23e9 0%, #3b148c 50%, #1a0842 100%);
+            background-attachment: fixed;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            overflow-x: hidden; /* جلوگیری از اسکرول افقی */
+            overflow-x: hidden;
             position: relative;
         }
 
-        /* تصویر گرافیکی در پس‌زمینه */
+        /* تصویر گرافیکی پس‌زمینه با افکت محو و هماهنگ با گرادیانت جدید */
         body::before {
             content: "";
             position: absolute;
@@ -31,9 +32,9 @@
             background-image: url('image_gen_38ce2193-823a-4812-9229-abe9bb73a250_0.webp');
             background-size: cover;
             background-position: center;
-            opacity: 0.3;
+            opacity: 0.25;
             z-index: -1;
-            filter: blur(40px);
+            filter: blur(50px);
         }
 
         nav {
@@ -64,7 +65,7 @@
             font-size: 4rem;
             color: #ffffff;
             margin-bottom: 10px;
-            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            text-shadow: 0 5px 15px rgba(0,0,0,0.4);
         }
         .slogan {
             font-size: 1.6rem;
@@ -81,17 +82,17 @@
             border-radius: 50px;
             font-weight: bold;
             font-size: 1.2rem;
-            box-shadow: 0 8px 20px rgba(255, 206, 0, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 206, 0, 0.4);
             transition: all 0.3s ease;
         }
         .read-me-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(255, 206, 0, 0.5);
+            box-shadow: 0 12px 30px rgba(255, 206, 0, 0.6);
         }
 
         .categories-container {
             display: flex;
-            flex-wrap: wrap; /* تغییر به wrap برای جلوگیری از بیرون زدن در موبایل */
+            flex-wrap: wrap;
             gap: 20px;
             padding: 20px;
             max-width: 1200px;
@@ -100,12 +101,12 @@
         }
 
         .category-card {
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             
-            /* عرض ثابت برای جلوگیری از بزرگ شدن باکس‌ها */
+            /* عرض استاندارد و ثابت */
             width: 220px; 
             padding: 35px 15px;
             border-radius: 20px;
@@ -113,16 +114,16 @@
             text-decoration: none;
             color: #ffffff;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
         }
         .category-card:hover {
             transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
         .category-card h3 {
             margin-top: 5px;
-            font-size: 1.5rem; /* فقط فونت بزرگتر شد، خود باکس ثابت ماند */
+            font-size: 1.5rem; /* فونت بزرگ و خوانا بدون تغییر سایز باکس */
             color: #ffffff;
             line-height: 1.2;
         }
@@ -130,7 +131,7 @@
         footer {
             margin-top: auto;
             padding: 40px 20px;
-            color: rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.4);
             font-size: 0.9rem;
             text-align: center;
             width: 100%;

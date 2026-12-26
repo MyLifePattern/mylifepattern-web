@@ -37,28 +37,26 @@
             margin-bottom: 20px;
         }
 
-        .back-link:hover { opacity: 1; }
-
         .category-header {
             text-align: center;
             margin-bottom: 50px;
         }
 
-        .category-header h1 { font-size: 2.5rem; }
+        .category-header h1 { font-size: 2.5rem; margin-bottom: 10px; }
         .category-header p { opacity: 0.7; font-size: 1.1rem; }
 
-        .tests-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
+        .tests-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
         .test-card {
             background: var(--glass-bg);
             backdrop-filter: blur(10px);
             border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 25px;
+            border-radius: 15px;
+            padding: 20px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -68,17 +66,17 @@
         }
 
         .test-card:hover {
-            transform: scale(1.02);
+            transform: translateX(5px);
             border-color: var(--accent-yellow);
         }
 
-        .test-info h3 { margin: 0 0 5px 0; }
+        .test-info h3 { margin: 0 0 5px 0; font-size: 1.2rem; }
         .test-info p { margin: 0; font-size: 0.9rem; opacity: 0.6; }
 
         .badge {
             padding: 5px 12px;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: bold;
         }
 
@@ -100,11 +98,11 @@
 
     <div class="category-header">
         <h1>Self-Awareness</h1>
-        <p>Explore your inner workings with validated psychological assessments.</p>
+        <p>Select a test to explore your psychological patterns.</p>
     </div>
 
-    <div class="tests-grid">
-        <!-- تست شماره ۱ (رایگان) -->
+    <div class="tests-list">
+        <!-- کارت تست ۱ (رایگان) -> هدایت به صفحه سوم (قالب تست) -->
         <a href="test-template.html" class="test-card">
             <div class="test-info">
                 <h3>Concept Clarity Test</h3>
@@ -113,7 +111,7 @@
             <span class="badge badge-free">FREE</span>
         </a>
 
-        <!-- تست شماره ۲ (پولی) -->
+        <!-- کارت تست ۲ (پولی) -->
         <a href="#" class="test-card">
             <div class="test-info">
                 <h3>Personality Map</h3>

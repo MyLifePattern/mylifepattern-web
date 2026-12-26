@@ -3,222 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test in Progress | My Life Pattern</title>
+    <title>Self-Awareness | My Life Pattern</title>
     <style>
         :root {
-            --primary-gradient: linear-gradient(135deg, #6c23e9 0%, #3b148c 50%, #1a0842 100%);
+            --bg-color: #2d0e6b; /* پس‌زمینه ملایم‌تر از صفحه اصلی */
             --glass-bg: rgba(255, 255, 255, 0.08);
             --glass-border: rgba(255, 255, 255, 0.15);
             --text-main: #ffffff;
-            --text-dim: #cccccc;
             --accent-yellow: #ffce00;
         }
 
-        * {
+        body {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
             font-family: 'Segoe UI', Roboto, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #2d0e6b 0%, #1a0842 50%, #0a041a 100%);
-            background-attachment: fixed;
+            background: var(--bg-color);
             color: var(--text-main);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
         .container {
             max-width: 800px;
             margin: 0 auto;
-            width: 100%;
-            padding: 20px;
-            flex-grow: 1;
+            padding: 40px 20px;
         }
 
-        /* Progress Bar */
-        .progress-container {
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            margin-bottom: 40px;
-            overflow: hidden;
+        .back-link {
+            color: var(--text-main);
+            text-decoration: none;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
         }
 
-        .progress-bar {
-            width: 25%; /* This will be updated via JS */
-            height: 100%;
-            background: var(--accent-yellow);
-            transition: width 0.4s ease;
+        .back-link:hover { opacity: 1; }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 50px;
         }
 
-        /* Test Card Area */
+        .category-header h1 { font-size: 2.5rem; }
+        .category-header p { opacity: 0.7; font-size: 1.1rem; }
+
+        .tests-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
         .test-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .question-number {
-            color: var(--accent-yellow);
-            font-size: 0.9rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .question-text {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-            line-height: 1.4;
-        }
-
-        /* Options List */
-        .options-list {
-            list-style: none;
-        }
-
-        .option-item {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-        }
-
-        .option-item:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: var(--accent-yellow);
-        }
-
-        .option-item.selected {
-            background: rgba(255, 206, 0, 0.15);
-            border-color: var(--accent-yellow);
-        }
-
-        .option-circle {
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--glass-border);
-            border-radius: 50%;
-            margin-right: 15px;
-            display: inline-block;
-        }
-
-        .selected .option-circle {
-            background: var(--accent-yellow);
-            border-color: var(--accent-yellow);
-        }
-
-        /* Navigation Buttons */
-        .nav-buttons {
+            border-radius: 20px;
+            padding: 25px;
             display: flex;
             justify-content: space-between;
-            margin-top: 40px;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            border-radius: 10px;
+            align-items: center;
             text-decoration: none;
+            color: white;
+            transition: transform 0.2s;
+        }
+
+        .test-card:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-yellow);
+        }
+
+        .test-info h3 { margin: 0 0 5px 0; }
+        .test-info p { margin: 0; font-size: 0.9rem; opacity: 0.6; }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
             font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: none;
-            font-size: 1rem;
         }
 
-        .btn-prev {
-            background: transparent;
-            color: var(--text-dim);
-            border: 1px solid var(--glass-border);
-        }
+        .badge-free { background: rgba(0, 255, 127, 0.2); color: #00ff7f; }
+        .badge-paid { background: rgba(255, 206, 0, 0.2); color: var(--accent-yellow); }
 
-        .btn-prev:hover {
-            color: var(--text-main);
-            border-color: var(--text-main);
-        }
-
-        .btn-next {
-            background: var(--accent-yellow);
-            color: #1a0842;
-        }
-
-        .btn-next:hover {
-            transform: scale(1.05);
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .test-card { padding: 25px; }
-            .question-text { font-size: 1.2rem; }
-            .nav-buttons { flex-direction: column; gap: 15px; }
-            .btn { width: 100%; text-align: center; }
+        footer {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.5;
+            font-size: 0.8rem;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Progress Bar -->
-    <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <div class="category-header">
+        <h1>Self-Awareness</h1>
+        <p>Explore your inner workings with validated psychological assessments.</p>
     </div>
 
-    <!-- Main Test Card -->
-    <div class="test-card">
-        <span class="question-number">Question 1 of 12</span>
-        <h2 class="question-text">How clearly do you feel you understand your own core motivations and values?</h2>
-        
-        <div class="options-list">
-            <div class="option-item" onclick="selectOption(this)">
-                <span class="option-circle"></span>
-                Extremely clearly
+    <div class="tests-grid">
+        <!-- تست شماره ۱ (رایگان) -->
+        <a href="test-template.html" class="test-card">
+            <div class="test-info">
+                <h3>Concept Clarity Test</h3>
+                <p>Understand how clearly you perceive your own patterns.</p>
             </div>
-            <div class="option-item" onclick="selectOption(this)">
-                <span class="option-circle"></span>
-                Somewhat clearly
-            </div>
-            <div class="option-item" onclick="selectOption(this)">
-                <span class="option-circle"></span>
-                Not very clearly
-            </div>
-            <div class="option-item" onclick="selectOption(this)">
-                <span class="option-circle"></span>
-                Not at all clearly
-            </div>
-        </div>
+            <span class="badge badge-free">FREE</span>
+        </a>
 
-        <!-- Navigation -->
-        <div class="nav-buttons">
-            <button class="btn btn-prev">Previous</button>
-            <button class="btn btn-next">Next</button>
-        </div>
+        <!-- تست شماره ۲ (پولی) -->
+        <a href="#" class="test-card">
+            <div class="test-info">
+                <h3>Personality Map</h3>
+                <p>A deep dive into your core traits and archetypes.</p>
+            </div>
+            <span class="badge badge-paid">PREMIUM</span>
+        </a>
     </div>
+
+    <footer>
+        © 2026 Meysam Beheshti. All rights reserved.
+    </footer>
 </div>
-
-<script>
-    // Simple function to handle option selection visually
-    function selectOption(element) {
-        // Remove 'selected' class from all options in this list
-        const options = document.querySelectorAll('.option-item');
-        options.forEach(opt => opt.classList.remove('selected'));
-        
-        // Add 'selected' class to clicked option
-        element.classList.add('selected');
-    }
-</script>
 
 </body>
 </html>

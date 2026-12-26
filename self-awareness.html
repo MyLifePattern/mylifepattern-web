@@ -6,26 +6,31 @@
     <title>Self-Awareness | My Life Pattern</title>
     <style>
         :root {
-            --bg-color: #2d0e6b; /* پس‌زمینه ملایم‌تر از صفحه اصلی */
+            /* پس‌زمینه ملایم‌تر (نصف شدت اصلی) */
+            --bg-color: #2d0e6b; 
             --glass-bg: rgba(255, 255, 255, 0.08);
             --glass-border: rgba(255, 255, 255, 0.15);
             --text-main: #ffffff;
             --accent-yellow: #ffce00;
         }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg-color);
+            background: linear-gradient(135deg, #3d148c 0%, #250b5a 50%, #12052a 100%);
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: var(--text-main);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .container {
+            width: 90%;
             max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
+            padding: 40px 0;
         }
 
         .back-link {
@@ -34,60 +39,86 @@
             opacity: 0.7;
             font-size: 0.9rem;
             display: inline-block;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
         }
+        .back-link:hover { opacity: 1; }
 
         .category-header {
             text-align: center;
             margin-bottom: 50px;
         }
-
         .category-header h1 { font-size: 2.5rem; margin-bottom: 10px; }
         .category-header p { opacity: 0.7; font-size: 1.1rem; }
 
         .tests-list {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 20px;
         }
 
         .test-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            padding: 20px 25px;
+            border-radius: 20px;
+            padding: 25px;
+            position: relative; /* برای قرار دادن نشان قیمت در گوشه */
             display: flex;
             justify-content: space-between;
             align-items: center;
             text-decoration: none;
             color: white;
-            transition: transform 0.2s;
+            transition: all 0.3s ease;
         }
 
         .test-card:hover {
-            transform: translateX(5px);
+            transform: translateY(-5px);
             border-color: var(--accent-yellow);
         }
 
-        .test-info h3 { margin: 0 0 5px 0; font-size: 1.2rem; }
+        .test-info h3 { margin: 0 0 5px 0; font-size: 1.3rem; }
         .test-info p { margin: 0; font-size: 0.9rem; opacity: 0.6; }
 
-        .badge {
-            padding: 5px 12px;
-            border-radius: 20px;
+        /* نشان قیمت در گوشه بالا و سمت راست */
+        .price-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            border-radius: 8px;
             font-size: 0.75rem;
             font-weight: bold;
         }
-
         .badge-free { background: rgba(0, 255, 127, 0.2); color: #00ff7f; }
         .badge-paid { background: rgba(255, 206, 0, 0.2); color: var(--accent-yellow); }
 
-        footer {
-            text-align: center;
-            padding: 40px;
-            opacity: 0.5;
-            font-size: 0.8rem;
+        .btn-select {
+            background: var(--accent-yellow);
+            color: #2d1b4d;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-select:hover {
+            background: #ffffff;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 600px) {
+            .test-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .price-badge {
+                top: 10px;
+                right: 10px;
+            }
         }
     </style>
 </head>
@@ -102,28 +133,36 @@
     </div>
 
     <div class="tests-list">
-        <!-- کارت تست ۱ (رایگان) -> هدایت به صفحه سوم (قالب تست) -->
+        <!-- تست رایگان ۱ -->
         <a href="test-template.html" class="test-card">
             <div class="test-info">
                 <h3>Concept Clarity Test</h3>
-                <p>Understand how clearly you perceive your own patterns.</p>
+                <p>Understand how clearly you perceive patterns.</p>
             </div>
-            <span class="badge badge-free">FREE</span>
+            <span class="price-badge badge-free">FREE</span>
+            <button class="btn-select">Select</button>
         </a>
 
-        <!-- کارت تست ۲ (پولی) -->
+        <!-- تست رایگان ۲ -->
+        <a href="test-template.html" class="test-card">
+            <div class="test-info">
+                <h3>Mindfulness Level</h3>
+                <p>Measure your present-moment awareness.</p>
+            </div>
+            <span class="price-badge badge-free">FREE</span>
+            <button class="btn-select">Select</button>
+        </a>
+
+        <!-- تست پولی -->
         <a href="#" class="test-card">
             <div class="test-info">
                 <h3>Personality Map</h3>
-                <p>A deep dive into your core traits and archetypes.</p>
+                <p>A deep dive into your core archetypes.</p>
             </div>
-            <span class="badge badge-paid">PREMIUM</span>
+            <span class="price-badge badge-paid">$9.99</span>
+            <button class="btn-select">Select</button>
         </a>
     </div>
-
-    <footer>
-        © 2026 Meysam Beheshti. All rights reserved.
-    </footer>
 </div>
 
 </body>

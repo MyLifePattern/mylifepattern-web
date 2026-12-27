@@ -6,10 +6,10 @@
     <title>Self-Awareness | My Life Pattern</title>
     <style>
         :root {
-            /* پس‌زمینه ملایم‌تر (نصف شدت اصلی) */
-            --bg-color: #2d0e6b; 
-            --glass-bg: rgba(255, 255, 255, 0.08);
-            --glass-border: rgba(255, 255, 255, 0.15);
+            /* پس‌زمینه ملایم‌تر و مات‌تر برای تمرکز بیشتر بر کارت‌ها */
+            --bg-color: #250b5a; 
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.12);
             --text-main: #ffffff;
             --accent-yellow: #ffce00;
         }
@@ -17,7 +17,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            background: linear-gradient(135deg, #3d148c 0%, #250b5a 50%, #12052a 100%);
+            background: linear-gradient(135deg, #2d0e6b 0%, #1a073d 100%);
             background-attachment: fixed;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: var(--text-main);
@@ -33,16 +33,6 @@
             padding: 40px 0;
         }
 
-        .back-link {
-            color: var(--text-main);
-            text-decoration: none;
-            opacity: 0.7;
-            font-size: 0.9rem;
-            display: inline-block;
-            margin-bottom: 30px;
-        }
-        .back-link:hover { opacity: 1; }
-
         .category-header {
             text-align: center;
             margin-bottom: 50px;
@@ -54,6 +44,7 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
+            margin-bottom: 50px; /* فاصله برای دکمه بازگشت در انتها */
         }
 
         .test-card {
@@ -63,7 +54,7 @@
             border: 1px solid var(--glass-border);
             border-radius: 20px;
             padding: 25px;
-            position: relative; /* برای قرار دادن نشان قیمت در گوشه */
+            position: relative;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -109,59 +100,128 @@
             transform: scale(1.05);
         }
 
+        .back-link {
+            color: var(--text-main);
+            text-decoration: none;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            display: inline-block;
+            padding: 15px 0;
+            transition: 0.3s;
+        }
+        .back-link:hover { opacity: 1; }
+
         @media (max-width: 600px) {
-            .test-card {
-                flex-direction: column;
-                text-align: center;
-                gap: 15px;
-            }
-            .price-badge {
-                top: 10px;
-                right: 10px;
-            }
+            .test-card { flex-direction: column; text-align: center; gap: 15px; }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <a href="index.html" class="back-link">← Back to Home</a>
-
     <div class="category-header">
         <h1>Self-Awareness</h1>
-        <p>Select a test to explore your psychological patterns.</p>
+        <p>Deep psychological insights to map your inner world.</p>
     </div>
 
     <div class="tests-list">
-        <!-- تست رایگان ۱ -->
+        <!-- LEVEL 1: FREE (The Hooks) -->
         <a href="test-template.html" class="test-card">
             <div class="test-info">
-                <h3>Concept Clarity Test</h3>
-                <p>Understand how clearly you perceive patterns.</p>
+                <h3>Core Values Assessment</h3>
+                <p>Discover the fundamental principles guiding your life.</p>
             </div>
             <span class="price-badge badge-free">FREE</span>
             <button class="btn-select">Select</button>
         </a>
 
-        <!-- تست رایگان ۲ -->
         <a href="test-template.html" class="test-card">
             <div class="test-info">
-                <h3>Mindfulness Level</h3>
-                <p>Measure your present-moment awareness.</p>
+                <h3>Attachment Style Quiz</h3>
+                <p>Understand your emotional patterns in relationships.</p>
             </div>
             <span class="price-badge badge-free">FREE</span>
             <button class="btn-select">Select</button>
         </a>
 
-        <!-- تست پولی -->
+        <!-- LEVEL 2: $0.30 (Intermediate) -->
         <a href="#" class="test-card">
             <div class="test-info">
-                <h3>Personality Map</h3>
-                <p>A deep dive into your core archetypes.</p>
+                <h3>Emotional Intelligence (EQ)</h3>
+                <p>Measure your ability to manage emotions.</p>
             </div>
-            <span class="price-badge badge-paid">$9.99</span>
+            <span class="price-badge badge-paid">$0.30</span>
             <button class="btn-select">Select</button>
         </a>
+
+        <a href="#" class="test-card">
+            <div class="test-info">
+                <h3>Resilience Quotient (RQ)</h3>
+                <p>Assess your strength in overcoming adversity.</p>
+            </div>
+            <span class="price-badge badge-paid">$0.30</span>
+            <button class="btn-select">Select</button>
+        </a>
+
+        <a href="#" class="test-card">
+            <div class="test-info">
+                <h3>Locus of Control</h3>
+                <p>Are you in control or is life controlling you?</p>
+            </div>
+            <span class="price-badge badge-paid">$0.30</span>
+            <button class="btn-select">Select</button>
+        </a>
+
+        <a href="#" class="test-card">
+            <div class="test-info">
+                <h3>Mindfulness & Presence</h3>
+                <p>How much are you living in the "now"?</p>
+            </div>
+            <span class="price-badge badge-paid">$0.30</span>
+            <button class="btn-select">Select</button>
+        </a>
+
+        <!-- LEVEL 3: $0.50 (Premium/Deep Dive) -->
+        <a href="#" class="test-card">
+            <div class="test-info">
+                <h3>Cognitive Bias Inventory</h3>
+                <p>Identify the mental shortcuts distorting your reality.</p>
+            </div>
+            <span class="price-badge badge-paid">$0.50</span>
+            <button class="btn-select">Select</button>
+        </a>
+
+        <a href="#" class="test-card">
+            <div class="test-info">
+                <h3>Strengths & Blind Spots</h3>
+                <p>Comprehensive map of your conscious and unconscious traits.</p>
+            </div>
+            <span class="price-badge badge-paid">$0.50</span>
+            <button class="btn-select">Select</button>
+        </a>
+
+        <a href="#" class="test-card">
+            <div class="test-info">
+                <h3>Self-Concept Clarity</h3>
+                <p>How stable and clear is your sense of self?</p>
+            </div>
+            <span class="price-badge badge-paid">$0.50</span>
+            <button class="btn-select">Select</button>
+        </a>
+
+        <a href="#" class="test-card">
+            <div class="test-info">
+                <h3>Motivation Profile</h3>
+                <p>Deep analysis of your intrinsic vs extrinsic drivers.</p>
+            </div>
+            <span class="price-badge badge-paid">$0.50</span>
+            <button class="btn-select">Select</button>
+        </a>
+    </div>
+
+    <!-- دکمه بازگشت در انتهای صفحه -->
+    <div style="text-align: center;">
+        <a href="index.html" class="back-link">← Back to Home</a>
     </div>
 </div>
 

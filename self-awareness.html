@@ -6,7 +6,6 @@
     <title>Self-Awareness | My Life Pattern</title>
     <style>
         :root {
-            /* اصلاح رنگ: از حالت بسیار تیره به حالت روشن‌تر و درخشان‌تر */
             --bg-gradient: linear-gradient(135deg, #5e2aab 0%, #3d148c 100%);
             --glass-bg: rgba(255, 255, 255, 0.12);
             --glass-border: rgba(255, 255, 255, 0.2);
@@ -39,9 +38,8 @@
         }
         .category-header h1 { font-size: 2.5rem; margin-bottom: 15px; }
         
-        /* متن معرفی جدید */
         .intro-text {
-            text-align: center;
+            text-align: left; /* اصلاح شده: تراز از سمت چپ */
             line-height: 1.6;
             opacity: 0.9;
             font-size: 1rem;
@@ -55,7 +53,7 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
-            margin-bottom: 50px;
+            margin-bottom: 30px;
         }
 
         .test-card {
@@ -72,6 +70,7 @@
             text-decoration: none;
             color: white;
             transition: all 0.3s ease;
+            cursor: pointer;
         }
 
         .test-card:hover {
@@ -101,9 +100,9 @@
             padding: 10px 20px;
             border-radius: 10px;
             font-weight: bold;
-            cursor: pointer;
-            font-size: 0.9rem;
+            transition: 0.3s;
         }
+        .btn-select:hover { background: #ffffff; transform: scale(1.05); }
 
         /* Modal / Captcha Style */
         .captcha-modal {
@@ -144,13 +143,25 @@
             cursor: pointer;
         }
 
+        /* اصلاح دکمه بازگشت: محدود کردن محدوده کلیک */
+        .back-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
         .back-link {
             color: var(--text-main);
             text-decoration: none;
             opacity: 0.7;
-            display: block;
-            text-align: center;
-            margin-top: 20px;
+            font-size: 0.9rem;
+            display: inline-block; /* فقط اندازه متن را می‌گیرد */
+            transition: 0.3s;
+        }
+        .back-link:hover { opacity: 1; }
+
+        @media (max-width: 600px) {
+            .test-card { flex-direction: column; text-align: center; gap: 15px; }
         }
     </style>
 </head>
@@ -168,7 +179,7 @@
     </div>
 
     <div class="tests-list">
-        <!-- Test 1 -->
+        <!-- LEVEL 1: FREE -->
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/core-values.html')">
             <div class="test-info">
                 <h3>Core Values Assessment</h3>
@@ -178,7 +189,6 @@
             <button class="btn-select">Select</button>
         </div>
 
-        <!-- Test 2 -->
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/attachment-style.html')">
             <div class="test-info">
                 <h3>Attachment Style Quiz</h3>
@@ -188,7 +198,7 @@
             <button class="btn-select">Select</button>
         </div>
 
-        <!-- Test 3 -->
+        <!-- LEVEL 2: $0.30 -->
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/eq-test.html')">
             <div class="test-info">
                 <h3>Emotional Intelligence (EQ)</h3>
@@ -198,8 +208,6 @@
             <button class="btn-select">Select</button>
         </div>
 
-        <!-- ... سایر تست‌ها با همین الگو ... -->
-        <!-- برای کوتاهی کد، بقیه تست‌ها در نسخه نهایی به همین صورت اضافه می‌شوند -->
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/resilience.html')">
             <div class="test-info">
                 <h3>Resilience Quotient</h3>
@@ -209,7 +217,25 @@
             <button class="btn-select">Select</button>
         </div>
 
-        <!-- تست‌های ۵۰ سنتی -->
+        <div class="test-card" onclick="openCaptcha('tests/self-awareness/locus-of-control.html')">
+            <div class="test-info">
+                <h3>Locus of Control</h3>
+                <p>Are you in control or is life controlling you?</p>
+            </div>
+            <span class="price-badge badge-paid">$0.30</span>
+            <button class="btn-select">Select</button>
+        </div>
+
+        <div class="test-card" onclick="openCaptcha('tests/self-awareness/mindfulness.html')">
+            <div class="test-info">
+                <h3>Mindfulness & Presence</h3>
+                <p>How much are you living in the "now"?</p>
+            </div>
+            <span class="price-badge badge-paid">$0.30</span>
+            <button class="btn-select">Select</button>
+        </div>
+
+        <!-- LEVEL 3: $0.50 -->
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/cognitive-bias.html')">
             <div class="test-info">
                 <h3>Cognitive Bias Inventory</h3>
@@ -218,9 +244,39 @@
             <span class="price-badge badge-paid">$0.50</span>
             <button class="btn-select">Select</button>
         </div>
+
+        <div class="test-card" onclick="openCaptcha('tests/self-awareness/blind-spots.html')">
+            <div class="test-info">
+                <h3>Strengths & Blind Spots</h3>
+                <p>Comprehensive map of your conscious and unconscious traits.</p>
+            </div>
+            <span class="price-badge badge-paid">$0.50</span>
+            <button class="btn-select">Select</button>
+        </div>
+
+        <div class="test-card" onclick="openCaptcha('tests/self-awareness/self-concept.html')">
+            <div class="test-info">
+                <h3>Self-Concept Clarity</h3>
+                <p>How stable and clear is your sense of self?</p>
+            </div>
+            <span class="price-badge badge-paid">$0.50</span>
+            <button class="btn-select">Select</button>
+        </div>
+
+        <div class="test-card" onclick="openCaptcha('tests/self-awareness/motivation.html')">
+            <div class="test-info">
+                <h3>Motivation Profile</h3>
+                <p>Deep analysis of your intrinsic vs extrinsic drivers.</p>
+            </div>
+            <span class="price-badge badge-paid">$0.50</span>
+            <button class="btn-select">Select</button>
+        </div>
     </div>
 
-    <a href="index.html" class="back-link">← Back to Home</a>
+    <!-- اصلاح شده: دکمه بازگشت با محدوده کلیک محدود -->
+    <div class="back-container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
 </div>
 
 <!-- Captcha Modal -->
@@ -257,7 +313,6 @@
         }
     }
 
-    // بستن مودال با کلیک خارج از آن
     window.onclick = function(event) {
         const modal = document.getElementById('captchaModal');
         if (event.target == modal) {

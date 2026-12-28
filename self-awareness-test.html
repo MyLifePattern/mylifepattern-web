@@ -1,0 +1,122 @@
+// 1. داده‌های تست (نمونه برای تست رایگان خودآگاهی)
+// در نسخه نهایی، تو می‌توانی این لیست را به راحتی طولانی کنی
+const testData = [
+    // بخش اول: ۵ سوال اول
+    { id: 1, text: "How clearly do you understand your own emotions?", options: [
+        { text: "Very clearly", score: 5 }, { text: "Somewhat clearly", score: 3 }, { text: "Not clearly", score: 1 }
+    ]},
+    { id: 2, text: "Do you recognize your emotional triggers?", options: [
+        { text: "Always", score: 5 }, { text: "Sometimes", score: 3 }, { text: "Rarely", score: 1 }
+    ]},
+    { id: 3, text: "How easily can you calm yourself down?", options: [
+        { text: "Very easily", score: 5 }, { text: "With effort", score: 3 }, { text: "Hardly ever", score: 1 }
+    ]},
+    { id: 4, text: "Do you reflect on your actions after an event?", options: [
+        { text: "Frequently", score: 5 }, { text: "Occasionally", score: 3 }, { text: "Never", score: 1 }
+    ]},
+    { id: 5, text: "How much do your values guide your decisions?", options: [
+        { text: "Extremely", score: 5 }, { text: "Moderately", score: 3 }, { text: "Very little", score: 1 }
+    ]},
+    // بخش دوم: ۵ سوال دوم
+    { id: 6, text: "Can you identify the source of your stress?", options: [
+        { text: "Yes, easily", score: 5 }, { text: "Sometimes", score: 3 }, { text: "No", score: 1 }
+    ]},
+    // ... بقیه سوالات را اینجا اضافه کن
+];
+
+// 2. متغیرهای وضعیت (State Management)
+let currentStep = 0; // نشان‌دهنده این است که در کدام "گروه ۵تایی" هستیم
+const itemsPerPage = 5;
+let userAnswers = {}; // ذخیره پاسخ‌ها به صورت { questionId: score }
+
+// 3. انتخاب المان‌های DOM (باید در HTML تو وجود داشته باشند)
+const quizContainer = document.getElementById('quiz-container');
+const progressBar = document.getElementById('progress-bar-fill');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const finishBtn = document.getElementById('finish-btn');
+
+// 4. تابع نمایش سوالات
+function renderQuiz() {
+    const startIndex = currentStep * itemsPerPage;
+    const endIndex = Math.min(startIndex + itemsPerPage, testData.length);
+    const currentQuestions = testData.slice(startIndex, endIndex);
+
+    // پاک کردن محتوای قبلی
+    quizContainer.innerHTML = '';
+
+    currentQuestions.forEach(q => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-block';
+        qDiv.innerHTML = `
+            <p class="question-text">${q.text}</p>
+            <div class="options-group">
+                ${q.options.map(opt => `
+                    <label class="option-label">
+                        <input type="radio" name="q${q.id}" value="${opt.score}" 
+                        ${userAnswers[q.id] == opt.score ? 'checked' : ''} 
+                        onchange="saveAnswer(${q.id}, ${opt.score})">
+                        ${opt.text}
+                    </label>
+                `).join('')}
+            </div>
+        `;
+        quizContainer.appendChild(qDiv);
+    });
+
+    updateUI();
+}
+
+// 5. ذخیره پاسخ کاربر
+window.saveAnswer = (id, score) => {
+    userAnswers[id] = score;
+};
+
+// 6. بروزرسانی ظاهر (دکمه‌ها و نوار پیشرفت)
+function updateUI() {
+    // محاسبه درصد پیشرفت
+    const progress = ((currentStep * itemsPerPage) / testData.length) * 100;
+    progressBar.style.width = `${progress}%`;
+
+    // مدیریت دکمه عقب و جلو
+    prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+    
+    if (currentStep === Math.floor((testData.length - 1) / itemsPerPage)) {
+        nextBtn.style.display = 'none';
+        finishBtn.style.display = 'block'; // نمایش دکمه نهایی
+    } else {
+        nextBtn.style.display = 'block';
+        finishBtn.style.display = 'none';
+    }
+}
+
+// 7. کنترل دکمه‌ها
+nextBtn.addEventListener('click', () => {
+    if (currentStep < Math.floor((testData.length - 1) / itemsPerPage)) {
+        currentStep++;
+        renderQuiz();
+        window.scrollTo(0, 0); // اسکرول به بالا برای سوالات جدید
+    }
+});
+
+prevBtn.addEventListener('click', () => {
+    if (currentStep > 0) {
+        currentStep--;
+        renderQuiz();
+        window.scrollTo(0, 0);
+    }
+});
+
+finishBtn.addEventListener('click', () => {
+    // اینجا باید تابع محاسبه نهایی و نمایش دکمه دانلود فراخوانی شود
+    alert("Calculating your results... Please wait.");
+    processResults();
+});
+
+function processResults() {
+    // در مرحله بعد، منطق محاسبه امتیاز و تولید PDF را اینجا می‌نویسیم
+    console.log("User Answers:", userAnswers);
+}
+
+// اجرای اولیه
+renderQuiz();

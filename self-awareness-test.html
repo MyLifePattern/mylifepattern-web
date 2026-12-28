@@ -1,122 +1,147 @@
-// 1. داده‌های تست (نمونه برای تست رایگان خودآگاهی)
-// در نسخه نهایی، تو می‌توانی این لیست را به راحتی طولانی کنی
-const testData = [
-    // بخش اول: ۵ سوال اول
-    { id: 1, text: "How clearly do you understand your own emotions?", options: [
-        { text: "Very clearly", score: 5 }, { text: "Somewhat clearly", score: 3 }, { text: "Not clearly", score: 1 }
-    ]},
-    { id: 2, text: "Do you recognize your emotional triggers?", options: [
-        { text: "Always", score: 5 }, { text: "Sometimes", score: 3 }, { text: "Rarely", score: 1 }
-    ]},
-    { id: 3, text: "How easily can you calm yourself down?", options: [
-        { text: "Very easily", score: 5 }, { text: "With effort", score: 3 }, { text: "Hardly ever", score: 1 }
-    ]},
-    { id: 4, text: "Do you reflect on your actions after an event?", options: [
-        { text: "Frequently", score: 5 }, { text: "Occasionally", score: 3 }, { text: "Never", score: 1 }
-    ]},
-    { id: 5, text: "How much do your values guide your decisions?", options: [
-        { text: "Extremely", score: 5 }, { text: "Moderately", score: 3 }, { text: "Very little", score: 1 }
-    ]},
-    // بخش دوم: ۵ سوال دوم
-    { id: 6, text: "Can you identify the source of your stress?", options: [
-        { text: "Yes, easily", score: 5 }, { text: "Sometimes", score: 3 }, { text: "No", score: 1 }
-    ]},
-    // ... بقیه سوالات را اینجا اضافه کن
-];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Awareness Test | My Life Pattern</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        .progress-container { width: 100%; background: #eee; height: 10px; border-radius: 5px; margin-bottom: 30px; }
+        #progress-bar-fill { width: 0%; background: #4CAF50; height: 100%; border-radius: 5px; transition: width 0.3s; }
+        .question-block { margin-bottom: 25px; padding: 15px; border-bottom: 1px solid #eee; }
+        .question-text { font-weight: bold; font-size: 1.1em; margin-bottom: 15px; }
+        .option-label { display: block; margin-bottom: 10px; cursor: pointer; padding: 8px; border-radius: 4px; }
+        .option-label:hover { background-color: #f0f0f0; }
+        .quiz-controls { display: flex; justify-content: space-between; margin-top: 30px; }
+        button { padding: 10px 20px; cursor: pointer; border: none; border-radius: 5px; background: #007bff; color: white; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        #finish-btn { background: #28a745; display: none; }
+    </style>
+</head>
+<body>
 
-// 2. متغیرهای وضعیت (State Management)
-let currentStep = 0; // نشان‌دهنده این است که در کدام "گروه ۵تایی" هستیم
-const itemsPerPage = 5;
-let userAnswers = {}; // ذخیره پاسخ‌ها به صورت { questionId: score }
+    <div class="progress-container">
+        <div id="progress-bar-fill"></div>
+    </div>
 
-// 3. انتخاب المان‌های DOM (باید در HTML تو وجود داشته باشند)
-const quizContainer = document.getElementById('quiz-container');
-const progressBar = document.getElementById('progress-bar-fill');
-const prevBtn = document.getElementById('prev-btn');
-const nextBtn = document.getElementById('next-btn');
-const finishBtn = document.getElementById('finish-btn');
+    <div id="quiz-container">
+        <!-- سوالات توسط جاوااسکریپت اینجا قرار می‌گیرند -->
+    </div>
 
-// 4. تابع نمایش سوالات
-function renderQuiz() {
-    const startIndex = currentStep * itemsPerPage;
-    const endIndex = Math.min(startIndex + itemsPerPage, testData.length);
-    const currentQuestions = testData.slice(startIndex, endIndex);
+    <div class="quiz-controls">
+        <button id="prev-btn">Previous</button>
+        <button id="next-btn">Next</button>
+        <button id="finish-btn">Generate My Analysis</button>
+    </div>
 
-    // پاک کردن محتوای قبلی
-    quizContainer.innerHTML = '';
+    <script>
+        // 1. داده‌های تست (5 سوال اول برای تست)
+        const testData = [
+            { id: 1, text: "How clearly do you understand your own emotions?", options: [
+                { text: "Very clearly", score: 5 }, { text: "Somewhat clearly", score: 3 }, { text: "Not clearly", score: 1 }
+            ]},
+            { id: 2, text: "Do you recognize your emotional triggers?", options: [
+                { text: "Always", score: 5 }, { text: "Sometimes", score: 3 }, { text: "Rarely", score: 1 }
+            ]},
+            { id: 3, text: "How easily can you calm yourself down?", options: [
+                { text: "Very easily", score: 5 }, { text: "With effort", score: 3 }, { text: "Hardly ever", score: 1 }
+            ]},
+            { id: 4, text: "Do you reflect on your actions after an event?", options: [
+                { text: "Frequently", score: 5 }, { text: "Occasionally", score: 3 }, { text: "Never", score: 1 }
+            ]},
+            { id: 5, text: "How much do your values guide your decisions?", options: [
+                { text: "Extremely", score: 5 }, { text: "Moderately", score: 3 }, { text: "Very little", score: 1 }
+            ]},
+            // اضافه کردن سوالات بیشتر برای تستِ اسکرول و حرکت بین صفحات
+            { id: 6, text: "Can you identify the source of your stress?", options: [
+                { text: "Yes, easily", score: 5 }, { text: "Sometimes", score: 3 }, { text: "No", score: 1 }
+            ]},
+            { id: 7, text: "Do you feel in control of your daily routine?", options: [
+                { text: "Always", score: 5 }, { text: "Mostly", score: 3 }, { text: "Rarely", score: 1 }
+            ]}
+        ];
 
-    currentQuestions.forEach(q => {
-        const qDiv = document.createElement('div');
-        qDiv.className = 'question-block';
-        qDiv.innerHTML = `
-            <p class="question-text">${q.text}</p>
-            <div class="options-group">
-                ${q.options.map(opt => `
-                    <label class="option-label">
-                        <input type="radio" name="q${q.id}" value="${opt.score}" 
-                        ${userAnswers[q.id] == opt.score ? 'checked' : ''} 
-                        onchange="saveAnswer(${q.id}, ${opt.score})">
-                        ${opt.text}
-                    </label>
-                `).join('')}
-            </div>
-        `;
-        quizContainer.appendChild(qDiv);
-    });
+        let currentStep = 0; 
+        const itemsPerPage = 5; 
+        let userAnswers = {};
 
-    updateUI();
-}
+        const quizContainer = document.getElementById('quiz-container');
+        const progressBar = document.getElementById('progress-bar-fill');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
 
-// 5. ذخیره پاسخ کاربر
-window.saveAnswer = (id, score) => {
-    userAnswers[id] = score;
-};
+        function renderQuiz() {
+            const startIndex = currentStep * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, testData.length);
+            const currentQuestions = testData.slice(startIndex, endIndex);
 
-// 6. بروزرسانی ظاهر (دکمه‌ها و نوار پیشرفت)
-function updateUI() {
-    // محاسبه درصد پیشرفت
-    const progress = ((currentStep * itemsPerPage) / testData.length) * 100;
-    progressBar.style.width = `${progress}%`;
+            quizContainer.innerHTML = '';
 
-    // مدیریت دکمه عقب و جلو
-    prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
-    
-    if (currentStep === Math.floor((testData.length - 1) / itemsPerPage)) {
-        nextBtn.style.display = 'none';
-        finishBtn.style.display = 'block'; // نمایش دکمه نهایی
-    } else {
-        nextBtn.style.display = 'block';
-        finishBtn.style.display = 'none';
-    }
-}
+            currentQuestions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-block';
+                qDiv.innerHTML = `
+                    <p class="question-text">${q.text}</p>
+                    <div class="options-group">
+                        ${q.options.map(opt => `
+                            <label class="option-label">
+                                <input type="radio" name="q${q.id}" value="${opt.score}" 
+                                ${userAnswers[q.id] == opt.score ? 'checked' : ''} 
+                                onchange="saveAnswer(${q.id}, ${opt.score})">
+                                ${opt.text}
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                quizContainer.appendChild(qDiv);
+            });
 
-// 7. کنترل دکمه‌ها
-nextBtn.addEventListener('click', () => {
-    if (currentStep < Math.floor((testData.length - 1) / itemsPerPage)) {
-        currentStep++;
+            updateUI();
+        }
+
+        window.saveAnswer = (id, score) => {
+            userAnswers[id] = score;
+        };
+
+        function updateUI() {
+            const progress = ((currentStep * itemsPerPage) / testData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+
+            // اگر رسیدیم به آخرین گروه از سوالات
+            if (currentStep >= Math.floor((testData.length - 1) / itemsPerPage)) {
+                nextBtn.style.display = 'none';
+                finishBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                finishBtn.style.display = 'none';
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < Math.floor((testData.length - 1) / itemsPerPage)) {
+                currentStep++;
+                renderQuiz();
+                window.scrollTo(0, 0);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuiz();
+                window.scrollTo(0, 0);
+            }
+        });
+
+        finishBtn.addEventListener('click', () => {
+            alert("Processing your results...");
+            console.log("Final Answers:", userAnswers);
+        });
+
         renderQuiz();
-        window.scrollTo(0, 0); // اسکرول به بالا برای سوالات جدید
-    }
-});
-
-prevBtn.addEventListener('click', () => {
-    if (currentStep > 0) {
-        currentStep--;
-        renderQuiz();
-        window.scrollTo(0, 0);
-    }
-});
-
-finishBtn.addEventListener('click', () => {
-    // اینجا باید تابع محاسبه نهایی و نمایش دکمه دانلود فراخوانی شود
-    alert("Calculating your results... Please wait.");
-    processResults();
-});
-
-function processResults() {
-    // در مرحله بعد، منطق محاسبه امتیاز و تولید PDF را اینجا می‌نویسیم
-    console.log("User Answers:", userAnswers);
-}
-
-// اجرای اولیه
-renderQuiz();
+    </script>
+</body>
+</html>

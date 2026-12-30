@@ -30,6 +30,9 @@
             min-height: 100vh;
         }
 
+        /* Container keeps everything aligned */
+        .container { width: 90%; max-width: 1000px; margin: 0 auto; }
+
         /* Header Styles */
         header { padding: 25px 0; }
         nav { display: flex; justify-content: space-between; align-items: center; }
@@ -41,7 +44,7 @@
             text-decoration: none;
         }
         .logo-img {
-            height: 70px; /* 50% increase from 45px */
+            height: 70px; 
             width: auto;
             padding: 8px 15px;
             background: #ffffff; 
@@ -85,14 +88,14 @@
         }
         .btn-menu:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255, 204, 0, 0.4); }
 
-        /* Category Grid - Fixed stretching issue */
+        /* Category Grid */
         .category-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 25px;
             padding: 20px 0 60px 0;
-            max-width: 800px; /* Prevents the grid from stretching too wide */
-            margin: 0 auto; /* Centers the grid */
+            max-width: 800px; 
+            margin: 0 auto; 
         }
 
         .category-card {
@@ -156,7 +159,6 @@
         <section class="hero">
             <h1>Decode Your Patterns</h1>
             <p>Scientific psychological assessments for a better you.</p>
-            <!-- اصلاح شده: لینک به how-it-works.html -->
             <a href="how-it-works.html" class="btn-menu">Read Menu</a>
         </section>
 

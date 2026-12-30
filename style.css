@@ -1,0 +1,189 @@
+/* 
+   Project: My Life Pattern 
+   Role: Core Global Stylesheet
+   Description: Professional, minimal, and responsive design system.
+*/
+
+:root {
+    --primary-color: #2d3436;       /* رنگ متن اصلی - تیره و حرفه‌ای */
+    --accent-color: #0984e3;       /* رنگ آبی برای دکمه‌ها و لینک‌ها */
+    --text-color: #2d3436;
+    --text-light: #636e72;
+    --bg-color: #f9f9f9;           /* رنگ پس‌زمینه ملایم برای جلوگیری از خستگی چشم */
+    --card-bg: #ffffff;
+    --error-color: #d63031;
+    --success-color: #00b894;
+    --border-radius: 12px;          /* گوشه‌های نرم برای ظاهر مدرن */
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Container - برای نظم دادن به محتوا در وسط صفحه */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+/* --- Test Card System --- */
+.test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.test-card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    position: relative; /* برای قرار دادن ریبون قیمت */
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.test-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Price Ribbon (Badge) */
+.price-badge {
+    position: absolute;
+    top: 15px;
+    right: -5px;
+    background: var(--accent-color);
+    color: white;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 4px;
+    transform: rotate(5deg); /* کمی کج برای جذابیت */
+    box-shadow: 0 2px 10px rgba(9, 132, 227, 0.3);
+}
+
+.test-card h3 {
+    font-size: 1.25rem;
+    margin-top: 10px;
+}
+
+.test-card p {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0773c5;
+    box-shadow: 0 4px 15px rgba(9, 132, 227, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn-outline:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* --- Captcha & Inputs --- */
+.captcha-container {
+    background: #eee;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    user-select: none; /* جلوگیری از کپی کردن عدد */
+    border-radius: 8px;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-field:focus {
+    border-color: var(--accent-color);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 50px;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* Mobile Optimization */
+@media (max-width: 600px) {
+    .test-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+}

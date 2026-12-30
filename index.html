@@ -9,13 +9,12 @@
     <style>
         :root {
             --primary-color: #ffffff;
-            /* بنفش تیره و عمیق برای پس‌زمینه */
-            --bg-color: #2d1b4e; 
-            /* رنگ زرد برای دکمه منو */
+            /* حدود ۲۰ درصد روشن‌تر از قبل */
+            --bg-color: #432c6e; 
             --menu-btn-color: #ffcc00; 
             --menu-btn-text: #2d1b4e;
             --accent-color: #6c5ce7;
-            --card-bg: rgba(255, 255, 255, 0.08); /* کارت‌ها کمی شفاف روی زمینه تیره */
+            --card-bg: rgba(255, 255, 255, 0.08);
             --text-color: #ffffff;
             --text-light: #b2bec3;
             --border-radius: 16px;
@@ -33,38 +32,37 @@
 
         .container { width: 90%; max-width: 1000px; margin: 0 auto; }
 
-        /* Header & Nav */
-        header { padding: 30px 0; }
-        nav { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); text-decoration: none; letter-spacing: -1px; }
-        
-        /* دکمه زرد منو */
+        /* Header - Logo Centered */
+        header { padding: 40px 0 20px 0; text-align: center; }
+        .logo { font-size: 2.2rem; font-weight: 700; color: var(--primary-color); text-decoration: none; letter-spacing: -1px; display: block; }
+
+        /* Hero Section - Content Centered */
+        .hero { text-align: center; padding: 20px 0 40px 0; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 700; }
+        .hero p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 30px; }
+
+        /* Button under slogan */
         .btn-menu {
+            display: inline-block;
             background-color: var(--menu-btn-color);
             color: var(--menu-btn-text);
-            padding: 10px 24px;
+            padding: 12px 32px;
             border-radius: 30px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 1rem;
             transition: var(--transition);
         }
         .btn-menu:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3); }
 
-        /* Hero Section */
-        .hero { text-align: center; padding: 60px 0 40px 0; }
-        .hero h1 { font-size: 3rem; margin-bottom: 10px; font-weight: 700; }
-        .hero p { font-size: 1.1rem; color: var(--text-light); }
-
-        /* Grid Layout: دو تا در بالا و دو تا زیر آن */
+        /* Category Grid */
         .category-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); /* دو ستون مساوی */
+            grid-template-columns: repeat(2, 1fr);
             gap: 25px;
-            padding: 40px 0;
+            padding: 20px 0 60px 0;
         }
 
-        /* Category Card */
         .category-card {
             background: var(--card-bg);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -74,7 +72,7 @@
             text-decoration: none;
             color: var(--text-color);
             transition: var(--transition);
-            backdrop-filter: blur(10px); /* افکت شیشه‌ای مدرن */
+            backdrop-filter: blur(10px);
         }
         .category-card:hover {
             background: rgba(255, 255, 255, 0.15);
@@ -84,33 +82,30 @@
         .category-card h2 { font-size: 1.6rem; margin-bottom: 10px; }
         .category-card p { color: var(--text-light); font-size: 0.9rem; }
 
-        /* Footer */
-        footer { text-align: center; padding: 60px 0 30px 0; color: var(--text-light); font-size: 0.8rem; }
+        /* Footer - Increased spacing */
+        footer { text-align: center; padding: 100px 0 40px 0; color: var(--text-light); font-size: 0.8rem; }
 
-        /* Responsive - در موبایل کارت‌ها زیر هم قرار بگیرند */
         @media (max-width: 768px) {
             .category-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 2.2rem; }
+            .logo { font-size: 1.8rem; }
         }
     </style>
 </head>
 <body>
 
     <header class="container">
-        <nav>
-            <a href="index.html" class="logo">My Life Pattern</a>
-            <a href="menu.html" class="btn-menu">Read Menu</a>
-        </nav>
+        <a href="index.html" class="logo">My Life Pattern</a>
     </header>
 
     <main class="container">
         <section class="hero">
-            <h1>Unlock Your Patterns</h1>
+            <h1>My Life Pattern</h1>
             <p>Scientific psychological assessments for a better you.</p>
+            <a href="menu.html" class="btn-menu">Read Menu</a>
         </section>
 
         <div class="category-grid">
-            <!-- Row 1 -->
             <a href="self-awareness.html" class="category-card">
                 <h2>Self-Awareness</h2>
                 <p>Discover your core values and personality.</p>
@@ -119,7 +114,6 @@
                 <h2>Career</h2>
                 <p>Find your professional calling and path.</p>
             </a>
-            <!-- Row 2 -->
             <a href="relationships.html" class="category-card">
                 <h2>Relationships</h2>
                 <p>Understand how you connect with others.</p>

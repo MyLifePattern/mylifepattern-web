@@ -9,15 +9,16 @@
     <style>
         :root {
             --primary-color: #ffffff;
-            /* بنفش تیره و جذاب (۲۰ درصد روشن‌تر از نسخه قبل) */
             --bg-color: #432c6e; 
             --menu-btn-color: #ffcc00; 
             --menu-btn-text: #2d1b4e;
             --accent-color: #6c5ce7;
-            --card-bg: rgba(255, 255, 255, 0.08);
+            /* کارت‌ها ۲۰ درصد تیره تر شدند */
+            --card-bg: rgba(0, 0, 0, 0.2); 
             --text-color: #ffffff;
             --text-light: #b2bec3;
-            --card-title-color: #fdf5e6; /* رنگ کرم ملایم برای تیتر کارت‌ها */
+            /* رنگ طلایی برای تیتر باکس‌ها */
+            --card-title-color: #ffcc00; 
             --border-radius: 16px;
             --transition: all 0.3s ease;
         }
@@ -31,13 +32,11 @@
             min-height: 100vh;
         }
 
-        .container { width: 90%; max-width: 1000px; margin: 0 auto; }
-
         /* Header Styles */
         header { padding: 25px 0; }
         nav { display: flex; justify-content: space-between; align-items: center; }
         
-        /* Logo Styling */
+        /* Logo with Pure White Background */
         .logo-container {
             display: flex;
             align-items: center;
@@ -47,12 +46,9 @@
             height: 45px; 
             width: auto;
             padding: 6px 12px;
-            /* ایجاد کادر شیشه‌ای ملایم برای دیده شدن لوگوی مشکی */
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(8px);
+            background: #ffffff; /* سفید کاملاً ساده */
             border-radius: 10px;
             margin-right: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .logo-text {
             font-size: 1.4rem;
@@ -91,7 +87,7 @@
         }
         .btn-menu:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255, 204, 0, 0.4); }
 
-        /* Category Grid - 2x2 Layout */
+        /* Category Grid */
         .category-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -108,33 +104,31 @@
             text-decoration: none;
             color: var(--text-color);
             transition: var(--transition);
-            backdrop-filter: blur(10px);
         }
         .category-card:hover {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(0, 0, 0, 0.3);
             transform: translateY(-8px);
             border-color: var(--accent-color);
         }
         .category-card h2 { 
             font-size: 1.6rem; 
             margin-bottom: 12px; 
-            color: var(--card-title-color); /* رنگ کرم ملایم */
+            color: var(--card-title-color); /* رنگ طلایی */
         }
         .category-card p { color: var(--text-light); font-size: 0.95rem; }
 
         /* Footer */
         footer { 
             text-align: center; 
-            padding: 120px 0 40px 0; /* فاصله زیاد برای قرار گرفتن در پایین */
+            padding: 120px 0 40px 0; 
             color: var(--text-light); 
             font-size: 0.85rem; 
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             .category-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 2.4rem; }
-            .nav-links { display: none; } /* در موبایل برای سادگی مخفی */
+            .nav-links { display: none; }
         }
     </style>
 </head>
@@ -148,7 +142,7 @@
             </a>
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="menu.html">How it works</a>
+                <a href="how-it-works.html">How it works</a>
                 <a href="mailto:mylifepattern2027@gmail.com">Contact Us</a>
             </div>
         </nav>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | My Life Pattern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #432c6e; 
+            --card-bg: rgba(0, 0, 0, 0.2); 
+            --text-color: #ffffff;
+            --text-light: #b2bec3;
+            --card-title-color: #ffcc00; 
+            --border-radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); min-height: 100vh; }
+        .container { width: 90%; max-width: 1000px; margin: 0 auto; }
+
+        header { padding: 25px 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 70px; width: auto; padding: 8px 15px; background: #ffffff; border-radius: 12px; margin-right: 15px; }
+        .logo-text { font-size: 1.6rem; font-weight: 700; color: #ffffff; }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { text-decoration: none; color: var(--text-light); font-weight: 500; }
+        .nav-links a:hover { color: #ffffff; }
+
+        main { padding: 60px 0; text-align: center; }
+        h1 { margin-bottom: 40px; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+        .card:hover { background: rgba(0, 0, 0, 0.3); transform: translateY(-5px); border-color: var(--card-title-color); }
+        .card h2 { color: var(--card-title-color); margin-bottom: 10px; }
+
+        footer { text-align: center; padding: 60px 0; color: var(--text-light); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <nav>
+            <a href="index.html" class="logo-container">
+                <img src="https://uploadkon.ir/uploads/d46030_26logo-life-pattern.png" alt="Logo" class="logo-img">
+                <span class="logo-text">My Life Pattern</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="how-it-works.html">How it works</a>
+                <a href="mailto:mylifepattern2027@gmail.com">Contact Us</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Available Assessments</h1>
+        <div class="menu-grid">
+            <a href="self-awareness.html" class="card">
+                <h2>Self-Awareness</h2>
+                <p>Start your journey</p>
+            </a>
+            <a href="career.html" class="card">
+                <h2>Career</h2>
+                <p>Start your journey</p>
+            </a>
+            <a href="relationships.html" class="card">
+                <h2>Relationships</h2>
+                <p>Start your journey</p>
+            </a>
+            <a href="wellbeing.html" class="card">
+                <h2>Wellbeing</h2>
+                <p>Start your journey</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2027 Meysam Beheshti. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -3,204 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Life Pattern</title>
+    <title>My Life Pattern | Psychological Insights</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --primary-color: #2d3436;
-            --accent-color: #6c5ce7; /* بنفش مدرن برای دکمه‌ها و المان‌ها */
-            --bg-color: #f4f0ff;     /* پس‌زمینه بنفش بسیار ملایم و چشم‌نواز */
-            --card-bg: #ffffff;
-            --text-color: #2d3436;
-            --text-light: #636e72;
-            --border-radius: 12px;
-            --shadow: 0 4px 20px rgba(108, 92, 231, 0.1);
+            --primary-color: #ffffff;
+            /* بنفش تیره و عمیق برای پس‌زمینه */
+            --bg-color: #2d1b4e; 
+            /* رنگ زرد برای دکمه منو */
+            --menu-btn-color: #ffcc00; 
+            --menu-btn-text: #2d1b4e;
+            --accent-color: #6c5ce7;
+            --card-bg: rgba(255, 255, 255, 0.08); /* کارت‌ها کمی شفاف روی زمینه تیره */
+            --text-color: #ffffff;
+            --text-light: #b2bec3;
+            --border-radius: 16px;
             --transition: all 0.3s ease;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color); /* اعمال رنگ بنفش ملایم به پس‌زمینه */
-            color: var(--text-color);
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
             line-height: 1.6;
+            min-height: 100vh;
         }
 
-        .container {
-            width: 90%;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 20px 0;
+        .container { width: 90%; max-width: 1000px; margin: 0 auto; }
+
+        /* Header & Nav */
+        header { padding: 30px 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); text-decoration: none; letter-spacing: -1px; }
+        
+        /* دکمه زرد منو */
+        .btn-menu {
+            background-color: var(--menu-btn-color);
+            color: var(--menu-btn-text);
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
         }
+        .btn-menu:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3); }
 
         /* Hero Section */
-        .hero {
-            padding: 100px 0 60px 0;
-            text-align: center;
-        }
+        .hero { text-align: center; padding: 60px 0 40px 0; }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; font-weight: 700; }
+        .hero p { font-size: 1.1rem; color: var(--text-light); }
 
-        .hero h1 {
-            font-size: 3rem;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-        }
-
-        .hero .slogan {
-            font-size: 1.25rem;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto 30px auto;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background-color: var(--accent-color);
-            color: white;
-            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
-        }
-
-        .btn-primary:hover {
-            background-color: #5b4bc4;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--accent-color);
-            color: var(--accent-color);
-            width: 100%;
-            text-align: center;
-            margin-top: 15px;
-        }
-
-        .btn-outline:hover {
-            background: var(--accent-color);
-            color: white;
-        }
-
-        /* Categories Section */
-        .test-grid {
+        /* Grid Layout: دو تا در بالا و دو تا زیر آن */
+        .category-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            grid-template-columns: repeat(2, 1fr); /* دو ستون مساوی */
             gap: 25px;
-            margin-top: 40px;
+            padding: 40px 0;
         }
 
-        .test-card {
+        /* Category Card */
+        .category-card {
             background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: var(--border-radius);
-            padding: 30px 20px;
-            box-shadow: var(--shadow);
+            padding: 40px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-color);
             transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: pointer;
-            border: 1px solid rgba(108, 92, 231, 0.1);
+            backdrop-filter: blur(10px); /* افکت شیشه‌ای مدرن */
         }
-
-        .test-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 30px rgba(108, 92, 231, 0.2);
+        .category-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
         }
-
-        .test-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 10px;
-            color: var(--primary-color);
-        }
-
-        .test-card p {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
+        .category-card h2 { font-size: 1.6rem; margin-bottom: 10px; }
+        .category-card p { color: var(--text-light); font-size: 0.9rem; }
 
         /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px 0;
-            margin-top: 60px;
-            border-top: 1px solid rgba(108, 92, 231, 0.1);
-            font-size: 0.85rem;
-            color: var(--text-light);
-        }
+        footer { text-align: center; padding: 60px 0 30px 0; color: var(--text-light); font-size: 0.8rem; }
 
-        @media (max-width: 600px) {
+        /* Responsive - در موبایل کارت‌ها زیر هم قرار بگیرند */
+        @media (max-width: 768px) {
+            .category-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 2.2rem; }
-            .hero .slogan { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1>My Life Pattern</h1>
-            <p class="slogan">Discover your true self through scientific and professional psychological assessments.</p>
-            <a href="how-it-works.html" class="btn btn-primary">Read Menu</a>
+    <header class="container">
+        <nav>
+            <a href="index.html" class="logo">My Life Pattern</a>
+            <a href="menu.html" class="btn-menu">Read Menu</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Unlock Your Patterns</h1>
+            <p>Scientific psychological assessments for a better you.</p>
+        </section>
+
+        <div class="category-grid">
+            <!-- Row 1 -->
+            <a href="self-awareness.html" class="category-card">
+                <h2>Self-Awareness</h2>
+                <p>Discover your core values and personality.</p>
+            </a>
+            <a href="career.html" class="category-card">
+                <h2>Career</h2>
+                <p>Find your professional calling and path.</p>
+            </a>
+            <!-- Row 2 -->
+            <a href="relationships.html" class="category-card">
+                <h2>Relationships</h2>
+                <p>Understand how you connect with others.</p>
+            </a>
+            <a href="wellbeing.html" class="category-card">
+                <h2>Wellbeing</h2>
+                <p>Optimize your mental and emotional health.</p>
+            </a>
         </div>
-    </section>
+    </main>
 
-    <!-- Categories Section -->
-    <section class="container" style="padding-bottom: 60px;">
-        <div class="test-grid">
-            <!-- Category 1: Self-Awareness -->
-            <div class="test-card" onclick="location.href='self-awareness.html'">
-                <div>
-                    <h3>Self-Awareness</h3>
-                    <p>Discover your core values, personality traits, and cognitive patterns.</p>
-                </div>
-                <a href="self-awareness.html" class="btn btn-outline">Explore</a>
-            </div>
-
-            <!-- Category 2: Career -->
-            <div class="test-card" onclick="location.href='career.html'">
-                <div>
-                    <h3>Career</h3>
-                    <p>Find your professional calling and strengths in the workplace.</p>
-                </div>
-                <a href="career.html" class="btn btn-outline">Explore</a>
-            </div>
-
-            <!-- Category 3: Relationships -->
-            <div class="test-card" onclick="location.href='relationships.html'">
-                <div>
-                    <h3>Relationships</h3>
-                    <p>Understand your attachment styles and interpersonal dynamics.</p>
-                </div>
-                <a href="relationships.html" class="btn btn-outline">Explore</a>
-            </div>
-
-            <!-- Category 4: Wellbeing -->
-            <div class="test-card" onclick="location.href='wellbeing.html'">
-                <div>
-                    <h3>Wellbeing</h3>
-                    <p>Assess your mental resilience and emotional balance.</p>
-                </div>
-                <a href="wellbeing.html" class="btn btn-outline">Explore</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
         <div class="container">
             <p>&copy; 2026 Meysam Beheshti. All rights reserved.</p>

@@ -23,7 +23,7 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            text-align: left; /* Per user request: professional left-aligned text */
+            text-align: left;
         }
 
         .container {
@@ -39,7 +39,6 @@
         h1 { color: var(--accent-color); text-align: center; }
         p.intro-text { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; }
 
-        /* Form Styling */
         .user-info-form {
             display: flex;
             flex-direction: column;
@@ -52,7 +51,6 @@
             font-size: 1rem;
         }
 
-        /* Question Styling */
         .question-container { display: none; }
         .question-block { margin-bottom: 25px; }
         .question-text { font-size: 1.2rem; margin-bottom: 10px; font-weight: bold; }
@@ -67,7 +65,6 @@
         .option-label:hover { background: rgba(255, 255, 255, 0.2); }
         input[type="radio"] { margin-right: 10px; }
 
-        /* Navigation Buttons */
         .nav-buttons {
             display: flex;
             justify-content: space-between;
@@ -85,7 +82,6 @@
         .btn-next { background-color: var(--button-next); color: white; }
         .btn-prev { background-color: var(--button-prev); color: white; }
 
-        /* Result Section */
         #result-section { display: none; }
         .result-box { padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px; }
         .download-btn { background-color: #007bff; color: white; margin-top: 20px; width: 100%; }
@@ -105,6 +101,9 @@
             Welcome to this introductory test. To provide you with a meaningful analysis, 
             please provide your details. We value your privacy; your data is used 
             only for this session and is never stored.
+            <br><br>
+            <strong>Note: After entering your details, click "Start Test" to begin. 
+            Upon completion, click "Finish" to receive your personalized analysis.</strong>
         </p>
         <div class="user-info-form">
             <input type="text" id="fname" placeholder="First Name" required>
@@ -116,9 +115,7 @@
 
     <!-- STEP 2: QUESTIONS -->
     <div id="quiz-section" class="question-container">
-        <div id="questions-wrapper">
-            <!-- Questions will be injected here by JavaScript -->
-        </div>
+        <div id="questions-wrapper"></div>
         <div class="nav-buttons">
             <button id="prevBtn" class="btn-prev" onclick="prevPage()">Previous</button>
             <button id="nextBtn" class="btn-next" onclick="nextPage()">Next</button>
@@ -128,16 +125,12 @@
     <!-- STEP 3: RESULTS -->
     <div id="result-section">
         <h1>Your Analysis</h1>
-        <div class="result-box" id="analysis-text">
-            <!-- Analysis will be injected here -->
-        </div>
+        <div class="result-box" id="analysis-text"></div>
         <button class="download-btn" onclick="downloadPDF()">Download Full Analysis (PDF)</button>
     </div>
 </div>
 
 <script>
-    // --- DATA & CONFIG ---
-    // In a real app, these would be 15+ questions. I've provided 15 for structure.
     const questions = [
         { q: "How often do you reflect on your daily actions?", options: ["Always", "Often", "Sometimes", "Rarely"] },
         { q: "Do you recognize your emotional triggers easily?", options: ["Yes, very easily", "Somewhat", "Hardly ever", "Not at all"] },
@@ -160,8 +153,6 @@
     const questionsPerPage = 5;
     let userAnswers = new Array(questions.length).fill(null);
     let userData = {};
-
-    // --- CORE FUNCTIONS ---
 
     function startTest() {
         const f = document.getElementById('fname').value;
@@ -209,7 +200,6 @@
             wrapper.appendChild(qDiv);
         }
 
-        // Update Button visibility
         document.getElementById('prevBtn').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
         
         const nextBtn = document.getElementById('nextBtn');
@@ -229,7 +219,6 @@
     }
 
     function nextPage() {
-        // Check if all questions on current page are answered
         const startIdx = currentPage * questionsPerPage;
         const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
         for(let i = startIdx; i < endIdx; i++) {
@@ -250,7 +239,6 @@
     }
 
     function finishTest() {
-        // Validate last page
         const startIdx = currentPage * questionsPerPage;
         const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
         for(let i = startIdx; i < endIdx; i++) {
@@ -263,7 +251,6 @@
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('result-section').style.display = 'block';
         
-        // Simulate Analysis
         const analysisDiv = document.getElementById('analysis-text');
         analysisDiv.innerHTML = `
             <p><strong>Name:</strong> ${userData.firstName} ${userData.lastName}</p>
@@ -276,7 +263,6 @@
 
     function downloadPDF() {
         alert("In the full version, this will trigger the generation of your personalized PDF with the logo, watermark, and detailed analysis.");
-        // Logic for PDF generation will be integrated via Python/Backend in the next phase.
     }
 </script>
 

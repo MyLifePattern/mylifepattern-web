@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test | My Life Pattern</title>
+    <title>Basic Self-Awareness | My Life Pattern</title>
     <style>
         :root {
             --bg-color: #432c6e;
@@ -96,9 +96,18 @@
 <div class="container">
     <!-- STEP 1: USER INFO -->
     <div id="info-section">
-        <h1 id="display-title">Test Title</h1>
+        <h1 id="display-title">Basic Self-Awareness</h1>
         <p class="intro-text" id="instruction-text">
-            <!-- Full standard instruction text will be injected by JS -->
+            Welcome to this test. To receive an accurate and personalized analysis, 
+            please enter your details below and <strong>answer the questions as honestly as possible</strong>.
+            <br><br>
+            <strong>Instructions:</strong>
+            <ul>
+                <li>Enter your First Name, Last Name, and Age.</li>
+                <li>Click "Start Test" to begin the assessment.</li>
+                <li>Answer all questions before proceeding to the next page.</li>
+                <li>Once finished, click "Finish" to see your results.</li>
+            </ul>
         </p>
         <div class="user-info-form">
             <input type="text" id="fname" placeholder="First Name" required>
@@ -119,18 +128,15 @@
 
     <!-- STEP 3: RESULTS -->
     <div id="result-section">
-        <h1 id="result-title">Analysis</h1>
+        <h1 id="result-title">Basic Self-Awareness Analysis</h1>
         <div class="result-box" id="analysis-text"></div>
         <button class="download-btn" onclick="downloadPDF()">Download Full Analysis (PDF)</button>
     </div>
 </div>
 
 <script>
-    // ==========================================================
-    // CONFIGURATION: CHANGE ONLY THIS LINE FOR NEW TESTS
-    // ==========================================================
+    // CONFIGURATION
     const testTitle = "Basic Self-Awareness"; 
-    // ==========================================================
 
     const questions = [
         { q: "How often do you reflect on your daily actions?", options: ["Always", "Often", "Sometimes", "Rarely"] },
@@ -150,24 +156,6 @@
         { q: "How do you react to criticism?", options: ["Thoughtfully", "Defensively", "Indifferently", "Emotionally"] }
     ];
 
-    // Initialize Page - DYNAMIC TITLE LOGIC
-    document.title = testTitle + " | My Life Pattern";
-    document.getElementById('display-title').innerText = testTitle;
-    document.getElementById('result-title').innerText = testTitle + " Analysis";
-    
-    document.getElementById('instruction-text').innerHTML = `
-        Welcome to this test. To receive an accurate and personalized analysis, 
-        please enter your details below and <strong style="color:var(--accent-color)">answer the questions as honestly as possible</strong>.
-        <br><br>
-        <strong>Instructions:</strong>
-        <ul>
-            <li>Enter your First Name, Last Name, and Age.</li>
-            <li>Click "Start Test" to begin the assessment.</li>
-            <li>Answer all questions before proceeding to the next page.</li>
-            <li>Once finished, click "Finish" to see your results.</li>
-        </ul>
-    `;
-
     let currentPage = 0;
     const questionsPerPage = 5;
     let userAnswers = new Array(questions.length).fill(null);
@@ -177,12 +165,7 @@
         const f = document.getElementById('fname').value;
         const l = document.getElementById('lname').value;
         const a = document.getElementById('age').value;
-
-        if(!f || !l || !a) {
-            alert("Please fill in all fields.");
-            return;
-        }
-
+        if(!f || !l || !a) { alert("Please fill in all fields."); return; }
         userData = { firstName: f, lastName: l, age: a };
         document.getElementById('info-section').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
@@ -192,15 +175,12 @@
     function renderQuestions() {
         const wrapper = document.getElementById('questions-wrapper');
         wrapper.innerHTML = '';
-        
         const startIdx = currentPage * questionsPerPage;
         const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
-
         for (let i = startIdx; i < endIdx; i++) {
             const qObj = questions[i];
             const qDiv = document.createElement('div');
             qDiv.className = 'question-block';
-            
             let optionsHTML = '';
             qObj.options.forEach((opt, optIdx) => {
                 const isChecked = userAnswers[i] === optIdx ? 'checked' : '';
@@ -211,16 +191,10 @@
                     </label>
                 `;
             });
-
-            qDiv.innerHTML = `
-                <div class="question-text">${i + 1}. ${qObj.q}</div>
-                <div class="options">${optionsHTML}</div>
-            `;
+            qDiv.innerHTML = `<div class="question-text">${i + 1}. ${qObj.q}</div><div class="options">${optionsHTML}</div>`;
             wrapper.appendChild(qDiv);
         }
-
         document.getElementById('prevBtn').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
-        
         const nextBtn = document.getElementById('nextBtn');
         if (endIdx === questions.length) {
             nextBtn.innerText = "Finish";
@@ -233,43 +207,26 @@
         }
     }
 
-    function saveAnswer(qIdx, optIdx) {
-        userAnswers[qIdx] = optIdx;
-    }
-
+    function saveAnswer(qIdx, optIdx) { userAnswers[qIdx] = optIdx; }
     function nextPage() {
         const startIdx = currentPage * questionsPerPage;
         const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
         for(let i = startIdx; i < endIdx; i++) {
-            if(userAnswers[i] === null) {
-                alert("Please answer all questions on this page.");
-                return;
-            }
+            if(userAnswers[i] === null) { alert("Please answer all questions on this page."); return; }
         }
         currentPage++;
         renderQuestions();
     }
-
-    function prevPage() {
-        if(currentPage > 0) {
-            currentPage--;
-            renderQuestions();
-        }
-    }
+    function prevPage() { if(currentPage > 0) { currentPage--; renderQuestions(); } }
 
     function finishTest() {
         const startIdx = currentPage * questionsPerPage;
         const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
         for(let i = startIdx; i < endIdx; i++) {
-            if(userAnswers[i] === null) {
-                alert("Please answer all questions.");
-                return;
-            }
+            if(userAnswers[i] === null) { alert("Please answer all questions."); return; }
         }
-
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('result-section').style.display = 'block';
-        
         const analysisDiv = document.getElementById('analysis-text');
         analysisDiv.innerHTML = `
             <p><strong style="color:var(--accent-color)">Name:</strong> ${userData.firstName} ${userData.lastName}</p>
@@ -284,6 +241,5 @@
         alert("In the full version, this will trigger the generation of your personalized PDF with the logo, watermark, and detailed analysis.");
     }
 </script>
-
 </body>
 </html>

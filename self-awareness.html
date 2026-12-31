@@ -10,9 +10,9 @@
         :root {
             --primary-color: #ffffff;
             --bg-color: #432c6e; 
-            --accent-color: #ffce00; /* Yellow Accent */
-            --paid-color: #ff69b4;   /* Pink for Paid Tests */
-            --free-color: #2ecc71;   /* Green for Free Tests */
+            --accent-color: #ffce00; 
+            --paid-color: #ad1457;   /* Darker Pink for white text readability */
+            --free-color: #1b5e20;   /* Darker Green for white text readability */
             --text-color: #ffffff;
             --text-light: #b2bec3;
             --card-bg: rgba(0, 0, 0, 0.2);
@@ -48,12 +48,15 @@
 
         .intro-text { 
             background: var(--card-bg); 
-            padding: 20px; 
-            border-radius: 12px; 
+            padding: 25px; 
+            border-radius: 16px; 
             text-align: center; 
             margin-bottom: 30px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
+        .intro-text p { font-size: 1rem; color: var(--text-light); margin-bottom: 8px; }
+        .intro-text .scientific-note { font-size: 0.85rem; color: var(--accent-color); font-style: italic; }
 
         .tests-list { display: flex; flex-direction: column; gap: 20px; padding-bottom: 50px; }
 
@@ -76,7 +79,6 @@
         .test-info h3 { font-size: 1.3rem; margin-bottom: 5px; }
         .test-info p { color: var(--text-light); font-size: 0.9rem; }
 
-        /* Price Badge Styling */
         .price-badge {
             padding: 5px 12px;
             border-radius: 20px;
@@ -85,7 +87,7 @@
             text-transform: uppercase;
         }
         .badge-free { background-color: var(--free-color); color: white; }
-        .badge-paid { background-color: var(--paid-color); color: white; } /* Updated to Pink */
+        .badge-paid { background-color: var(--paid-color); color: white; }
 
         .btn-select {
             background-color: var(--accent-color);
@@ -154,11 +156,12 @@
     <main class="container">
         <section class="category-header">
             <h1>Self-Awareness</h1>
-            <p>Select a test to begin your journey</p>
+            <p>Deepen your understanding of yourself.</p>
         </section>
 
         <div class="intro-text">
-            Explore these assessments to gain deeper insights into your personality and behavior.
+            <p>Explore these professional assessments to uncover your true personality and hidden behavioral patterns.</p>
+            <p class="scientific-note">* All tests are based on scientifically validated psychological frameworks. Detailed analysis is provided after each test.</p>
         </div>
 
         <div class="tests-list">
@@ -166,7 +169,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test1.html')">
                 <div class="test-info">
                     <h3>Core Values Assessment</h3>
-                    <p>Identify what truly drives you.</p>
+                    <p>Identify what truly drives your decisions.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-free">Free</span>
@@ -177,7 +180,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test2.html')">
                 <div class="test-info">
                     <h3>Attachment Style Quiz</h3>
-                    <p>Understand your relationship patterns.</p>
+                    <p>Understand your emotional patterns in relationships.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-free">Free</span>
@@ -189,7 +192,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test3.html')">
                 <div class="test-info">
                     <h3>EQ Test</h3>
-                    <p>Measure your emotional intelligence.</p>
+                    <p>Measure your emotional intelligence and regulation.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-paid">$0.30</span>
@@ -200,7 +203,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test4.html')">
                 <div class="test-info">
                     <h3>Resilience Quotient</h3>
-                    <p>How well do you bounce back?</p>
+                    <p>Evaluate your ability to adapt to life's challenges.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-paid">$0.30</span>
@@ -211,7 +214,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test5.html')">
                 <div class="test-info">
                     <h3>Locus of Control</h3>
-                    <p>Internal vs External influence.</p>
+                    <p>Determine how much control you feel you have over life.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-paid">$0.30</span>
@@ -222,7 +225,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test6.html')">
                 <div class="test-info">
                     <h3>Mindfulness & Presence</h3>
-                    <p>Assess your ability to stay present.</p>
+                    <p>Assess your level of conscious awareness.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-paid">$0.30</span>
@@ -234,7 +237,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test7.html')">
                 <div class="test-info">
                     <h3>Cognitive Bias Inventory</h3>
-                    <p>Uncover hidden mental patterns.</p>
+                    <p>Uncover the subconscious patterns in your thinking.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-paid">$0.50</span>
@@ -245,7 +248,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test8.html')">
                 <div class="test-info">
                     <h3>Strengths & Blind Spots</h3>
-                    <p>Find your hidden superpowers.</p>
+                    <p>A deep dive into your psychological assets and gaps.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-paid">$0.50</span>
@@ -256,7 +259,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test9.html')">
                 <div class="test-info">
                     <h3>Self-Concept Clarity</h3>
-                    <p>How stable is your self-view?</p>
+                    <p>How stable and clear is your sense of self?</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-paid">$0.50</span>
@@ -267,7 +270,7 @@
             <a href="#" class="test-card" onclick="openCaptcha('test10.html')">
                 <div class="test-info">
                     <h3>Motivation Profile</h3>
-                    <p>Discover what fuels your action.</p>
+                    <p>Discover the core drivers of your daily actions.</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <span class="price-badge badge-paid">$0.50</span>
@@ -284,10 +287,11 @@
     <!-- Captcha Modal -->
     <div id="captchaModal" class="captcha-modal">
         <div class="captcha-content">
-            <h3 id="captchaQuestion">What is 5 + 3?</h3>
+            <h3>Verify You Are Human</h3>
+            <p id="captchaQuestion" style="margin-bottom: 15px; font-weight: 600;"></p>
             <input type="number" id="captchaInput" placeholder="Enter answer">
             <button onclick="verifyCaptcha()">Verify & Continue</button>
-            <p style="margin-top:10px; font-size:0.7rem; cursor:pointer;" onclick="closeModal()">Cancel</p>
+            <p style="margin-top:15px; font-size:0.8rem; cursor:pointer; text-decoration:underline;" onclick="closeModal()">Cancel</p>
         </div>
     </div>
 
@@ -319,7 +323,6 @@
             document.getElementById('captchaModal').style.display = 'none';
         }
 
-        // Close modal when clicking outside the box
         window.onclick = function(event) {
             const modal = document.getElementById('captchaModal');
             if (event.target == modal) {

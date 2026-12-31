@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- عنوان مرورگر با نام تست هماهنگ شد -->
-    <title>Basic Self-Awareness | My Life Pattern</title>
+    <!-- این تایتل از طریق جاوااسکریپت در لحظه لود شدن هماهنگ می‌شود -->
+    <title>Test | My Life Pattern</title>
     <style>
         :root {
             --bg-color: #432c6e;
@@ -92,19 +92,14 @@
         }
     </style>
 </head>
-<body>
+<body id="body-tag">
 
 <div class="container">
     <!-- STEP 1: USER INFO -->
     <div id="info-section">
-        <h1 id="main-title">Basic Self-Awareness</h1>
-        <p class="intro-text">
-            Welcome to this introductory test. To provide you with a meaningful analysis, 
-            please provide your details. We value your privacy; your data is used 
-            only for this session and is never stored.
-            <br><br>
-            <strong style="color: var(--accent-color);">Note: After entering your details, click "Start Test" to begin. 
-            Upon completion, click "Finish" to receive your personalized analysis.</strong>
+        <h1 id="display-title">Test Title</h1>
+        <p class="intro-text" id="instruction-text">
+            <!-- Instruction text will be injected by JS -->
         </p>
         <div class="user-info-form">
             <input type="text" id="fname" placeholder="First Name" required>
@@ -132,6 +127,10 @@
 </div>
 
 <script>
+    // ==========================================================
+    // CONFIGURATION: CHANGE ONLY THESE TWO LINES FOR NEW TESTS
+    // ==========================================================
+    const testTitle = "Basic Self-Awareness"; 
     const questions = [
         { q: "How often do you reflect on your daily actions?", options: ["Always", "Often", "Sometimes", "Rarely"] },
         { q: "Do you recognize your emotional triggers easily?", options: ["Yes, very easily", "Somewhat", "Hardly ever", "Not at all"] },
@@ -149,6 +148,18 @@
         { q: "How much time do you spend in solitude?", options: ["A lot", "Some", "Very little", "None"] },
         { q: "How do you react to criticism?", options: ["Thoughtfully", "Defensively", "Indifferently", "Emotionally"] }
     ];
+    // ==========================================================
+
+    // Initialize Page
+    document.title = testTitle + " | My Life Pattern";
+    document.getElementById('display-title').innerText = testTitle;
+    document.getElementById('result-title').innerText = testTitle + " Analysis";
+    document.getElementById('instruction-text').innerHTML = `
+        Please enter your details below and <strong>answer the questions honestly</strong>. 
+        <br><br>
+        After entering your details, click <strong>"Start Test"</strong> to begin. 
+        Upon completion, click <strong>"Finish"</strong> to receive your personalized analysis.
+    `;
 
     let currentPage = 0;
     const questionsPerPage = 5;

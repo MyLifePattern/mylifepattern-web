@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- این بخش با تغییر متغیر در جاوااسکریپت هماهنگ می‌شود، اما برای لود اولیه از متغیر استفاده می‌کنیم -->
+    <title>Core Values Assessment | My Life Pattern</title>
+    <style>
+        :root {
+            --bg-color: #432c6e;
+            --card-bg: rgba(0, 0, 0, 0.2);
+            --text-color: #ffffff;
+            --accent-color: #ffcc00;
+            --button-next: #2e7d32;
+            --button-prev: #555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: left;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin-top: 50px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        h1 { color: var(--accent-color); text-align: center; }
+        p.intro-text { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; }
+
+        .user-info-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .user-info-form input {
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .question-container { display: none; }
+        .question-block { margin-bottom: 25px; }
+        .question-text { font-size: 1.2rem; margin-bottom: 10px; font-weight: bold; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-label {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .option-label:hover { background: rgba(255, 255, 255, 0.2); }
+        input[type="radio"] { margin-right: 10px; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .btn-start, .btn-finish { background-color: var(--button-next); color: white; width: 100%; }
+        .btn-next { background-color: var(--button-next); color: white; }
+        .btn-prev { background-color: var(--button-prev); color: white; }
+
+        #result-section { display: none; }
+        .result-box { padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .download-btn { background-color: #007bff; color: white; margin-top: 20px; width: 100%; }
+
+        @media (max-width: 600px) {
+            .container { width: 95%; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- STEP 1: USER INFO -->
+    <div id="info-section">
+        <h1 id="display-title">Core Values Assessment</h1>
+        <p class="intro-text" id="instruction-text">
+            Welcome to this test. To receive an accurate and personalized analysis, 
+            please enter your details below and <strong>answer the questions as honestly as possible</strong>.
+            <br><br>
+            <strong>Instructions:</strong>
+            <ul>
+                <li>Enter your First Name, Last Name, and Age.</li>
+                <li>Click "Start Test" to begin the assessment.</li>
+                <li>Answer all questions before proceeding to the next page.</li>
+                <li>Once finished, click "Finish" to see your results.</li>
+            </ul>
+        </p>
+        <div class="user-info-form">
+            <input type="text" id="fname" placeholder="First Name" required>
+            <input type="text" id="lname" placeholder="Last Name" required>
+            <input type="number" id="age" placeholder="Age" required>
+            <button class="btn-start" onclick="startTest()">Start Test</button>
+        </div>
+    </div>
+
+    <!-- STEP 2: QUESTIONS -->
+    <div id="quiz-section" class="question-container">
+        <div id="questions-wrapper"></div>
+        <div class="nav-buttons">
+            <button id="prevBtn" class="btn-prev" onclick="prevPage()">Previous</button>
+            <button id="nextBtn" class="btn-next" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: RESULTS -->
+    <div id="result-section">
+        <h1 id="result-title">Core Values Assessment Analysis</h1>
+        <div class="result-box" id="analysis-text"></div>
+        <button class="download-btn" onclick="downloadPDF()">Download Full Analysis (PDF)</button>
+    </div>
+</div>
+
+<script>
+    // --- CHANGE THIS VALUE FOR EACH NEW TEST FILE ---
+    const testTitle = "Core Values Assessment"; 
+    // ------------------------------------------------
+
+    // Automatically update the page Title, Header, and Result Title based on the variable above
+    document.title = testTitle + " | My Life Pattern";
+    document.getElementById('display-title').innerText = testTitle;
+    document.getElementById('result-title').innerText = testTitle + " Analysis";
+
+    const questions = [
+        { q: "How often do you reflect on your daily actions?", options: ["Always", "Often", "Sometimes", "Rarely"] },
+        { q: "Do you recognize your emotional triggers easily?", options: ["Yes, very easily", "Somewhat", "Hardly ever", "Not at all"] },
+        { q: "How much do external opinions affect your mood?", options: ["Significantly", "Moderately", "Slightly", "Not at all"] },
+        { q: "Can you identify your core values?", options: ["Very clearly", "Somewhat clearly", "I'm unsure", "Not at all"] },
+        { q: "How often do you feel 'out of touch' with yourself?", options: ["Rarely", "Sometimes", "Often", "Very often"] },
+        { q: "How well do you handle unexpected changes?", options: ["Very well", "Adequately", "With difficulty", "Very poorly"] },
+        { q: "Do you tend to act on impulse?", options: ["Always", "Frequently", "Occasionally", "Never"] },
+        { q: "How aware are you of your physical sensations (stress, tension)?", options: ["Highly aware", "Moderately aware", "Low awareness", "Unaware"] },
+        { q: "Do you find it easy to forgive yourself for mistakes?", options: ["Very easy", "Somewhat easy", "Difficult", "Very difficult"] },
+        { q: "How often do you listen to your 'gut feeling'?", options: ["Always", "Often", "Rarely", "Never"] },
+        { q: "How well do you understand your strengths?", options: ["Perfectly", "Mostly", "A little", "Not at all"] },
+        { q: "How well do you understand your weaknesses?", options: ["Perfectly", "Mostly", "A little", "Not at all"] },
+        { q: "Do you feel in control of your life direction?", options: ["Fully in control", "Mostly in control", "Slightly in control", "Not in control"] },
+        { q: "How much time do you spend in solitude?", options: ["A lot", "Some", "Very little", "None"] },
+        { q: "How do you react to criticism?", options: ["Thoughtfully", "Defensively", "Indifferently", "Emotionally"] }
+    ];
+
+    let currentPage = 0;
+    const questionsPerPage = 5;
+    let userAnswers = new Array(questions.length).fill(null);
+    let userData = {};
+
+    function startTest() {
+        const f = document.getElementById('fname').value;
+        const l = document.getElementById('lname').value;
+        const a = document.getElementById('age').value;
+        if(!f || !l || !a) { alert("Please fill in all fields."); return; }
+        userData = { firstName: f, lastName: l, age: a };
+        document.getElementById('info-section').style.display = 'none';
+        document.getElementById('quiz-section').style.display = 'block';
+        renderQuestions();
+    }
+
+    function renderQuestions() {
+        const wrapper = document.getElementById('questions-wrapper');
+        wrapper.innerHTML = '';
+        const startIdx = currentPage * questionsPerPage;
+        const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
+        for (let i = startIdx; i < endIdx; i++) {
+            const qObj = questions[i];
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-block';
+            let optionsHTML = '';
+            qObj.options.forEach((opt, optIdx) => {
+                const isChecked = userAnswers[i] === optIdx ? 'checked' : '';
+                optionsHTML += `
+                    <label class="option-label">
+                        <input type="radio" name="q${i}" value="${optIdx}" ${isChecked} onchange="saveAnswer(${i}, ${optIdx})">
+                        ${opt}
+                    </label>
+                `;
+            });
+            qDiv.innerHTML = `<div class="question-text">${i + 1}. ${qObj.q}</div><div class="options">${optionsHTML}</div>`;
+            wrapper.appendChild(qDiv);
+        }
+        document.getElementById('prevBtn').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
+        const nextBtn = document.getElementById('nextBtn');
+        if (endIdx === questions.length) {
+            nextBtn.innerText = "Finish";
+            nextBtn.className = "btn-finish";
+            nextBtn.onclick = finishTest;
+        } else {
+            nextBtn.innerText = "Next";
+            nextBtn.className = "btn-next";
+            nextBtn.onclick = nextPage;
+        }
+    }
+
+    function saveAnswer(qIdx, optIdx) { userAnswers[qIdx] = optIdx; }
+    function nextPage() {
+        const startIdx = currentPage * questionsPerPage;
+        const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
+        for(let i = startIdx; i < endIdx; i++) {
+            if(userAnswers[i] === null) { alert("Please answer all questions on this page."); return; }
+        }
+        currentPage++;
+        renderQuestions();
+    }
+    function prevPage() { if(currentPage > 0) { currentPage--; renderQuestions(); } }
+
+    function finishTest() {
+        const startIdx = currentPage * questionsPerPage;
+        const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
+        for(let i = startIdx; i < endIdx; i++) {
+            if(userAnswers[i] === null) { alert("Please answer all questions."); return; }
+        }
+        document.getElementById('quiz-section').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        const analysisDiv = document.getElementById('analysis-text');
+        analysisDiv.innerHTML = `
+            <p><strong style="color:var(--accent-color)">Name:</strong> ${userData.firstName} ${userData.lastName}</p>
+            <p><strong style="color:var(--accent-color)">Age:</strong> ${userData.age}</p>
+            <hr>
+            <p><strong style="color:var(--accent-color)">Summary:</strong> Based on your answers, your alignment with your core values is stable. You show a consistent pattern of behavior that matches your internal principles.</p>
+            <p><em style="font-size: 0.9rem; opacity: 0.8;">(This is a preview. Download the PDF for the full scientific breakdown.)</em></p>
+        `;
+    }
+
+    function downloadPDF() {
+        alert("In the full version, this will trigger the generation of your personalized PDF with the logo, watermark, and detailed analysis.");
+    }
+</script>
+
+</body>
+</html>

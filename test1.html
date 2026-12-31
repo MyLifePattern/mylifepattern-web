@@ -127,9 +127,11 @@
 
 <script>
     // ==========================================================
-    // CONFIGURATION: CHANGE ONLY THESE TWO LINES FOR NEW TESTS
+    // CONFIGURATION: CHANGE ONLY THIS LINE FOR NEW TESTS
     // ==========================================================
     const testTitle = "Basic Self-Awareness"; 
+    // ==========================================================
+
     const questions = [
         { q: "How often do you reflect on your daily actions?", options: ["Always", "Often", "Sometimes", "Rarely"] },
         { q: "Do you recognize your emotional triggers easily?", options: ["Yes, very easily", "Somewhat", "Hardly ever", "Not at all"] },
@@ -147,17 +149,15 @@
         { q: "How much time do you spend in solitude?", options: ["A lot", "Some", "Very little", "None"] },
         { q: "How do you react to criticism?", options: ["Thoughtfully", "Defensively", "Indifferently", "Emotionally"] }
     ];
-    // ==========================================================
 
-    // Initialize Page
+    // Initialize Page - DYNAMIC TITLE LOGIC
     document.title = testTitle + " | My Life Pattern";
     document.getElementById('display-title').innerText = testTitle;
     document.getElementById('result-title').innerText = testTitle + " Analysis";
     
-    // FULL INSTRUCTION (Restored)
     document.getElementById('instruction-text').innerHTML = `
         Welcome to this test. To receive an accurate and personalized analysis, 
-        please enter your details below and <strong>answer the questions as honestly as possible</strong>.
+        please enter your details below and <strong style="color:var(--accent-color)">answer the questions as honestly as possible</strong>.
         <br><br>
         <strong>Instructions:</strong>
         <ul>

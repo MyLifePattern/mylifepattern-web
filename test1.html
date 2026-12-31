@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- این تایتل از طریق جاوااسکریپت در لحظه لود شدن هماهنگ می‌شود -->
     <title>Test | My Life Pattern</title>
     <style>
         :root {
@@ -92,14 +91,14 @@
         }
     </style>
 </head>
-<body id="body-tag">
+<body>
 
 <div class="container">
     <!-- STEP 1: USER INFO -->
     <div id="info-section">
         <h1 id="display-title">Test Title</h1>
         <p class="intro-text" id="instruction-text">
-            <!-- Instruction text will be injected by JS -->
+            <!-- Full standard instruction text will be injected by JS -->
         </p>
         <div class="user-info-form">
             <input type="text" id="fname" placeholder="First Name" required>
@@ -120,7 +119,7 @@
 
     <!-- STEP 3: RESULTS -->
     <div id="result-section">
-        <h1 id="result-title">Your Analysis</h1>
+        <h1 id="result-title">Analysis</h1>
         <div class="result-box" id="analysis-text"></div>
         <button class="download-btn" onclick="downloadPDF()">Download Full Analysis (PDF)</button>
     </div>
@@ -154,11 +153,19 @@
     document.title = testTitle + " | My Life Pattern";
     document.getElementById('display-title').innerText = testTitle;
     document.getElementById('result-title').innerText = testTitle + " Analysis";
+    
+    // FULL INSTRUCTION (Restored)
     document.getElementById('instruction-text').innerHTML = `
-        Please enter your details below and <strong>answer the questions honestly</strong>. 
+        Welcome to this test. To receive an accurate and personalized analysis, 
+        please enter your details below and <strong>answer the questions as honestly as possible</strong>.
         <br><br>
-        After entering your details, click <strong>"Start Test"</strong> to begin. 
-        Upon completion, click <strong>"Finish"</strong> to receive your personalized analysis.
+        <strong>Instructions:</strong>
+        <ul>
+            <li>Enter your First Name, Last Name, and Age.</li>
+            <li>Click "Start Test" to begin the assessment.</li>
+            <li>Answer all questions before proceeding to the next page.</li>
+            <li>Once finished, click "Finish" to see your results.</li>
+        </ul>
     `;
 
     let currentPage = 0;
@@ -268,7 +275,7 @@
             <p><strong style="color:var(--accent-color)">Name:</strong> ${userData.firstName} ${userData.lastName}</p>
             <p><strong style="color:var(--accent-color)">Age:</strong> ${userData.age}</p>
             <hr>
-            <p><strong style="color:var(--accent-color)">Summary:</strong> Based on your answers, your level of self-awareness is moderate to high. You show a strong ability to recognize internal states, though there are specific areas regarding emotional triggers that could benefit from further mindfulness practice.</p>
+            <p><strong style="color:var(--accent-color)">Summary:</strong> Based on your answers, your level of self-awareness is moderate to high. You show a strong ability to recognize internal states, though there are specific areas that could benefit from further mindfulness practice.</p>
             <p><em style="font-size: 0.9rem; opacity: 0.8;">(This is a preview. Download the PDF for the full scientific breakdown.)</em></p>
         `;
     }

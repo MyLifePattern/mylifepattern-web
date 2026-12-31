@@ -135,17 +135,14 @@
 </div>
 
 <script>
-    // --- [1] CONFIGURATION ---
     const testTitle = "Attachment Style Quiz";
 
-    // Update all headings automatically
     document.title = testTitle + " | My Life Pattern";
     document.getElementById('display-title').innerText = testTitle;
     document.getElementById('result-title').innerText = testTitle + " Analysis";
 
     // --- [2] QUESTIONS & SCORING LOGIC ---
-    // Scoring Map: 
-    // 0: Secure, 1: Anxious, 2: Avoidant, 3: Disorganized
+    // Scoring Map for each option: 0:Secure, 1:Anxious, 2:Avoidant, 3:Disorganized
     const questions = [
         { q: "When a partner or close friend is away, how do you typically feel?", options: ["Comfortable and secure", "Worried they might not return or care", "Indifferent; I enjoy my independence", "Anxious and confused about their intentions"] },
         { q: "How comfortable are you with emotional intimacy?", options: ["Very comfortable sharing feelings", "I crave it but often fear rejection", "I feel suffocated when it gets too deep", "It is overwhelming and scary"] },
@@ -156,16 +153,15 @@
         { q: "When someone gets too close to you, what is your immediate thought?", options: ["'This is a healthy connection'", "'I hope they don't change their mind about me'", "'I need some space/distance'", "'I feel unsafe or trapped'"] },
         { q: "How do you view your own worth in a relationship?", options: ["I feel worthy of love", "My worth depends on their attention", "I don't need anyone to validate me", "I often feel unworthy or broken"] },
         { q: "How do you handle boundaries?", options: ["Respect them and set them clearly", "I struggle to set them for fear of conflict", "I use them to keep people at a distance", "Boundaries feel confusing or non-existent"] },
-        { q: "In a romantic relationship, do you feel 'safe'?", options: ["Yes, mostly", "Mostly, but with moments of panic", "I prefer to keep a distance to stay safe", "It's hard to feel safe at all"] }
+        { q: "In a romantic relationship, do you feel 'safe'?", options: ["Yes, mostly", "Mostly, but with moments of panic", "I prefer to keep a distance to stay safe", "It's hard to feel safe at all"] },
+        { q: "How do you feel about being vulnerable?", options: ["It's a natural part of connection", "I want to be, but I'm afraid of being hurt", "I avoid it to stay in control", "It makes me feel extremely anxious"] },
+        { q: "When a partner is emotionally unavailable, how do you respond?", options: ["Communicate my needs clearly", "Try harder to win their affection", "Withdraw and distance myself", "Feel completely lost and panicked"] },
+        { q: "How do you perceive your ability to manage emotions?", options: ["I handle them quite well", "I often feel overwhelmed by them", "I tend to suppress or ignore them", "My emotions feel uncontrollable"] },
+        { q: "How do you view long-term commitment?", options: ["As a positive and grounding thing", "As something that might lead to loss", "As something that limits my freedom", "As something that is unpredictable and scary"] },
+        { q: "When you notice a shift in someone's mood towards you, what do you do?", options: ["Ask them about it calmly", "Panic and wonder what you did wrong", "Assume they need space and pull away", "Feel a mix of fear and anger"] }
     ];
 
-    // Scoring weighting for each option (corresponds to the options array above)
-    // We will sum the "weight" of each choice.
-    // Weighting: 0=Secure, 1=Anxious, 2=Avoidant, 3=Disorganized
-    const questionWeights = [
-        [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3],
-        [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3]
-    ];
+    const questionWeights = Array(15).fill([0, 1, 2, 3]);
 
     // -------------------------------------
 
@@ -241,15 +237,13 @@
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('result-section').style.display = 'block';
         
-        // Calculate Scores
-        let scores = { 0: 0, 1: 0, 2: 0, 3: 0 }; // 0:Secure, 1:Anxious, 2:Avoidant, 3:Disorganized
+        let scores = { 0: 0, 1: 0, 2: 0, 3: 0 };
         for (let i = 0; i < questions.length; i++) {
             let choice = userAnswers[i];
             let styleIndex = questionWeights[i][choice];
             scores[styleIndex]++;
         }
 
-        // Determine Primary Style
         let primaryStyle = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
         
         const styleNames = {

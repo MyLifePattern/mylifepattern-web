@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- این بخش با تغییر متغیر در جاوااسکریپت هماهنگ می‌شود، اما برای لود اولیه از متغیر استفاده می‌کنیم -->
-    <title>Core Values Assessment | My Life Pattern</title>
+    <title>Attachment Style Quiz | My Life Pattern</title>
     <style>
         :root {
             --bg-color: #432c6e;
@@ -97,13 +96,13 @@
 <div class="container">
     <!-- STEP 1: USER INFO -->
     <div id="info-section">
-        <h1 id="display-title">Core Values Assessment</h1>
+        <h1 id="display-title">Attachment Style Quiz</h1>
         <p class="intro-text" id="instruction-text">
-            Welcome to this test. To receive an accurate and personalized analysis, 
-            please enter your details below and <strong>answer the questions as honestly as possible</strong>.
+            Understand your patterns in intimacy and relationships. To receive an accurate and personalized analysis, 
+            please enter your details below and <strong style="color: white;">answer the questions as honestly as possible</strong>.
             <br><br>
-            <strong>Instructions:</strong>
-            <ul>
+            <strong style="color: var(--accent-color);">Instructions:</strong>
+            <ul style="color: white;">
                 <li>Enter your First Name, Last Name, and Age.</li>
                 <li>Click "Start Test" to begin the assessment.</li>
                 <li>Answer all questions before proceeding to the next page.</li>
@@ -129,39 +128,46 @@
 
     <!-- STEP 3: RESULTS -->
     <div id="result-section">
-        <h1 id="result-title">Core Values Assessment Analysis</h1>
+        <h1 id="result-title">Attachment Style Quiz Analysis</h1>
         <div class="result-box" id="analysis-text"></div>
         <button class="download-btn" onclick="downloadPDF()">Download Full Analysis (PDF)</button>
     </div>
 </div>
 
 <script>
-    // --- CHANGE THIS VALUE FOR EACH NEW TEST FILE ---
-    const testTitle = "Core Values Assessment"; 
-    // ------------------------------------------------
+    // --- [1] CONFIGURATION ---
+    const testTitle = "Attachment Style Quiz";
 
-    // Automatically update the page Title, Header, and Result Title based on the variable above
+    // Update all headings automatically
     document.title = testTitle + " | My Life Pattern";
     document.getElementById('display-title').innerText = testTitle;
     document.getElementById('result-title').innerText = testTitle + " Analysis";
 
+    // --- [2] QUESTIONS & SCORING LOGIC ---
+    // Scoring Map: 
+    // 0: Secure, 1: Anxious, 2: Avoidant, 3: Disorganized
     const questions = [
-        { q: "How often do you reflect on your daily actions?", options: ["Always", "Often", "Sometimes", "Rarely"] },
-        { q: "Do you recognize your emotional triggers easily?", options: ["Yes, very easily", "Somewhat", "Hardly ever", "Not at all"] },
-        { q: "How much do external opinions affect your mood?", options: ["Significantly", "Moderately", "Slightly", "Not at all"] },
-        { q: "Can you identify your core values?", options: ["Very clearly", "Somewhat clearly", "I'm unsure", "Not at all"] },
-        { q: "How often do you feel 'out of touch' with yourself?", options: ["Rarely", "Sometimes", "Often", "Very often"] },
-        { q: "How well do you handle unexpected changes?", options: ["Very well", "Adequately", "With difficulty", "Very poorly"] },
-        { q: "Do you tend to act on impulse?", options: ["Always", "Frequently", "Occasionally", "Never"] },
-        { q: "How aware are you of your physical sensations (stress, tension)?", options: ["Highly aware", "Moderately aware", "Low awareness", "Unaware"] },
-        { q: "Do you find it easy to forgive yourself for mistakes?", options: ["Very easy", "Somewhat easy", "Difficult", "Very difficult"] },
-        { q: "How often do you listen to your 'gut feeling'?", options: ["Always", "Often", "Rarely", "Never"] },
-        { q: "How well do you understand your strengths?", options: ["Perfectly", "Mostly", "A little", "Not at all"] },
-        { q: "How well do you understand your weaknesses?", options: ["Perfectly", "Mostly", "A little", "Not at all"] },
-        { q: "Do you feel in control of your life direction?", options: ["Fully in control", "Mostly in control", "Slightly in control", "Not in control"] },
-        { q: "How much time do you spend in solitude?", options: ["A lot", "Some", "Very little", "None"] },
-        { q: "How do you react to criticism?", options: ["Thoughtfully", "Defensively", "Indifferently", "Emotionally"] }
+        { q: "When a partner or close friend is away, how do you typically feel?", options: ["Comfortable and secure", "Worried they might not return or care", "Indifferent; I enjoy my independence", "Anxious and confused about their intentions"] },
+        { q: "How comfortable are you with emotional intimacy?", options: ["Very comfortable sharing feelings", "I crave it but often fear rejection", "I feel suffocated when it gets too deep", "It is overwhelming and scary"] },
+        { q: "How do you react to conflict in a relationship?", options: ["Try to resolve it calmly", "Get very emotional and seek reassurance", "Withdraw or shut down", "Feel chaotic and unsure how to react"] },
+        { q: "When you are stressed, what is your tendency regarding support?", options: ["Reach out to loved ones for support", "Obsessively check if they are there for me", "Try to handle everything alone", "I feel paralyzed and don't know who to trust"] },
+        { q: "How much do you trust others in close relationships?", options: ["Generally trust people easily", "Trust them, but fear they will leave", "I find it hard to fully rely on anyone", "I struggle to trust anyone, even when they are kind"] },
+        { q: "Do you fear being alone?", options: ["No, I value my own company", "Yes, it feels like a threat to my worth", "Not really, I prefer being alone", "It is a terrifying and unpredictable feeling"] },
+        { q: "When someone gets too close to you, what is your immediate thought?", options: ["'This is a healthy connection'", "'I hope they don't change their mind about me'", "'I need some space/distance'", "'I feel unsafe or trapped'"] },
+        { q: "How do you view your own worth in a relationship?", options: ["I feel worthy of love", "My worth depends on their attention", "I don't need anyone to validate me", "I often feel unworthy or broken"] },
+        { q: "How do you handle boundaries?", options: ["Respect them and set them clearly", "I struggle to set them for fear of conflict", "I use them to keep people at a distance", "Boundaries feel confusing or non-existent"] },
+        { q: "In a romantic relationship, do you feel 'safe'?", options: ["Yes, mostly", "Mostly, but with moments of panic", "I prefer to keep a distance to stay safe", "It's hard to feel safe at all"] }
     ];
+
+    // Scoring weighting for each option (corresponds to the options array above)
+    // We will sum the "weight" of each choice.
+    // Weighting: 0=Secure, 1=Anxious, 2=Avoidant, 3=Disorganized
+    const questionWeights = [
+        [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3],
+        [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3]
+    ];
+
+    // -------------------------------------
 
     let currentPage = 0;
     const questionsPerPage = 5;
@@ -234,18 +240,44 @@
         }
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('result-section').style.display = 'block';
+        
+        // Calculate Scores
+        let scores = { 0: 0, 1: 0, 2: 0, 3: 0 }; // 0:Secure, 1:Anxious, 2:Avoidant, 3:Disorganized
+        for (let i = 0; i < questions.length; i++) {
+            let choice = userAnswers[i];
+            let styleIndex = questionWeights[i][choice];
+            scores[styleIndex]++;
+        }
+
+        // Determine Primary Style
+        let primaryStyle = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+        
+        const styleNames = {
+            "0": "Secure Attachment",
+            "1": "Anxious-Preoccupied Attachment",
+            "2": "Dismissive-Avoidant Attachment",
+            "3": "Fearful-Avoidant (Disorganized) Attachment"
+        };
+
+        const styleDescriptions = {
+            "0": "You tend to have a healthy view of yourself and others. You are comfortable with intimacy and can balance closeness with independence. You communicate needs effectively and trust your relationships.",
+            "1": "You often crave high levels of intimacy and may feel anxious when you sense a lack of closeness. You might worry about abandonment or being 'too much' for others, seeking constant reassurance.",
+            "2": "You value your independence highly and may view intimacy as a threat to your freedom. You tend to keep people at a distance and might suppress your emotions to avoid vulnerability.",
+            "3": "You experience a push-pull dynamic. You desire closeness but also fear it intensely. This often leads to unpredictable behaviors in relationships, as you feel both drawn to and repelled by intimacy."
+        };
+
         const analysisDiv = document.getElementById('analysis-text');
         analysisDiv.innerHTML = `
             <p><strong style="color:var(--accent-color)">Name:</strong> ${userData.firstName} ${userData.lastName}</p>
             <p><strong style="color:var(--accent-color)">Age:</strong> ${userData.age}</p>
             <hr>
-            <p><strong style="color:var(--accent-color)">Summary:</strong> Based on your answers, your alignment with your core values is stable. You show a consistent pattern of behavior that matches your internal principles.</p>
-            <p><em style="font-size: 0.9rem; opacity: 0.8;">(This is a preview. Download the PDF for the full scientific breakdown.)</em></p>
+            <h2 style="color:var(--accent-color); text-align:center;">Your Primary Style: ${styleNames[primaryStyle]}</h2>
+            <p style="line-height:1.6; font-size:1.1rem;">${styleDescriptions[primaryStyle]}</p>
         `;
     }
 
     function downloadPDF() {
-        alert("In the full version, this will trigger the generation of your personalized PDF with the logo, watermark, and detailed analysis.");
+        alert("In the full version, this will trigger the generation of your personalized PDF.");
     }
 </script>
 

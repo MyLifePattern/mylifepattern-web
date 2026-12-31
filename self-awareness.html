@@ -11,8 +11,8 @@
             --primary-color: #ffffff;
             --bg-color: #432c6e; 
             --accent-color: #ffce00; 
-            --paid-color: #ad1457;   /* Darker Pink for white text readability */
-            --free-color: #1b5e20;   /* Darker Green for white text readability */
+            --paid-color: #ad1457;   
+            --free-color: #1b5e20;   
             --text-color: #ffffff;
             --text-light: #b2bec3;
             --card-bg: rgba(0, 0, 0, 0.2);
@@ -46,11 +46,12 @@
         .category-header { text-align: center; padding: 40px 0 20px 0; }
         .category-header h1 { font-size: 2.5rem; margin-bottom: 10px; }
 
+        /* اصلاح شده: متن مقدمه حالا چپ‌چین است اما کانتینر آن برای زیبایی در وسط قرار دارد */
         .intro-text { 
             background: var(--card-bg); 
             padding: 25px; 
             border-radius: 16px; 
-            text-align: center; 
+            text-align: left; /* تغییر به چپ‌چین برای خوانایی بهتر */
             margin-bottom: 30px;
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -76,6 +77,8 @@
         }
         .test-card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
 
+        /* اصلاح شده: اطلاعات تست نیز چپ‌چین هستند */
+        .test-info { text-align: left; flex-grow: 1; }
         .test-info h3 { font-size: 1.3rem; margin-bottom: 5px; }
         .test-info p { color: var(--text-light); font-size: 0.9rem; }
 
@@ -131,205 +134,11 @@
         }
 
         @media (max-width: 600px) {
-            .test-card { flex-direction: column; text-align: center; gap: 15px; }
-            .btn-select { margin-left: 0; width: 100%; }
+            .test-card { flex-direction: column; text-align: left; gap: 15px; }
+            .btn-select { margin-left: 0; width: 100%; text-align: center; }
             .nav-links { display: none; }
-        }
-    </style>
-</head>
-<body>
-
-    <header class="container">
-        <nav>
-            <a href="index.html" class="logo-container">
-                <img src="https://uploadkon.ir/uploads/d46030_26logo-life-pattern.png" alt="Logo" class="logo-img">
-                <span class="logo-text">My Life Pattern</span>
-            </a>
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="how-it-works.html">How it works</a>
-                <a href="mailto:mylifepattern2027@gmail.com">Contact Us</a>
-            </div>
-        </nav>
-    </header>
-
-    <main class="container">
-        <section class="category-header">
-            <h1>Self-Awareness</h1>
-            <p>Deepen your understanding of yourself.</p>
-        </section>
-
-        <div class="intro-text">
-            <p>Explore these professional assessments to uncover your true personality and hidden behavioral patterns.</p>
-            <p class="scientific-note">* All tests are based on scientifically validated psychological frameworks. Detailed analysis is provided after each test.</p>
-        </div>
-
-        <div class="tests-list">
-            <!-- FREE TESTS -->
-            <a href="#" class="test-card" onclick="openCaptcha('test1.html')">
-                <div class="test-info">
-                    <h3>Core Values Assessment</h3>
-                    <p>Identify what truly drives your decisions.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-free">Free</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <a href="#" class="test-card" onclick="openCaptcha('test2.html')">
-                <div class="test-info">
-                    <h3>Attachment Style Quiz</h3>
-                    <p>Understand your emotional patterns in relationships.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-free">Free</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <!-- PAID TESTS ($0.30) -->
-            <a href="#" class="test-card" onclick="openCaptcha('test3.html')">
-                <div class="test-info">
-                    <h3>EQ Test</h3>
-                    <p>Measure your emotional intelligence and regulation.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-paid">$0.30</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <a href="#" class="test-card" onclick="openCaptcha('test4.html')">
-                <div class="test-info">
-                    <h3>Resilience Quotient</h3>
-                    <p>Evaluate your ability to adapt to life's challenges.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-paid">$0.30</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <a href="#" class="test-card" onclick="openCaptcha('test5.html')">
-                <div class="test-info">
-                    <h3>Locus of Control</h3>
-                    <p>Determine how much control you feel you have over life.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-paid">$0.30</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <a href="#" class="test-card" onclick="openCaptcha('test6.html')">
-                <div class="test-info">
-                    <h3>Mindfulness & Presence</h3>
-                    <p>Assess your level of conscious awareness.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-paid">$0.30</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <!-- PAID TESTS ($0.50) -->
-            <a href="#" class="test-card" onclick="openCaptcha('test7.html')">
-                <div class="test-info">
-                    <h3>Cognitive Bias Inventory</h3>
-                    <p>Uncover the subconscious patterns in your thinking.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-paid">$0.50</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <a href="#" class="test-card" onclick="openCaptcha('test8.html')">
-                <div class="test-info">
-                    <h3>Strengths & Blind Spots</h3>
-                    <p>A deep dive into your psychological assets and gaps.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-paid">$0.50</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <a href="#" class="test-card" onclick="openCaptcha('test9.html')">
-                <div class="test-info">
-                    <h3>Self-Concept Clarity</h3>
-                    <p>How stable and clear is your sense of self?</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-paid">$0.50</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-
-            <a href="#" class="test-card" onclick="openCaptcha('test10.html')">
-                <div class="test-info">
-                    <h3>Motivation Profile</h3>
-                    <p>Discover the core drivers of your daily actions.</p>
-                </div>
-                <div style="display: flex; align-items: center;">
-                    <span class="price-badge badge-paid">$0.50</span>
-                    <span class="btn-select">Select</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="back-container">
-            <a href="index.html" class="back-link">← Back to Home</a>
-        </div>
-    </main>
-
-    <!-- Captcha Modal -->
-    <div id="captchaModal" class="captcha-modal">
-        <div class="captcha-content">
-            <h3>Verify You Are Human</h3>
-            <p id="captchaQuestion" style="margin-bottom: 15px; font-weight: 600;"></p>
-            <input type="number" id="captchaInput" placeholder="Enter answer">
-            <button onclick="verifyCaptcha()">Verify & Continue</button>
-            <p style="margin-top:15px; font-size:0.8rem; cursor:pointer; text-decoration:underline;" onclick="closeModal()">Cancel</p>
-        </div>
-    </div>
-
-    <script>
-        let targetUrl = '';
-        let correctAnswer = 0;
-
-        function openCaptcha(url) {
-            targetUrl = url;
-            const num1 = Math.floor(Math.random() * 10) + 1;
-            const num2 = Math.floor(Math.random() * 10) + 1;
-            correctAnswer = num1 + num2;
-            
-            document.getElementById('captchaQuestion').innerText = `What is ${num1} + ${num2}?`;
-            document.getElementById('captchaInput').value = '';
-            document.getElementById('captchaModal').style.display = 'flex';
-        }
-
-        function verifyCaptcha() {
-            const userAnswer = parseInt(document.getElementById('captchaInput').value);
-            if (userAnswer === correctAnswer) {
-                window.location.href = targetUrl;
-            } else {
-                alert("Incorrect answer. Please try again.");
-            }
-        }
-
-        function closeModal() {
-            document.getElementById('captchaModal').style.display = 'none';
-        }
-
-        window.onclick = function(event) {
-            const modal = document.getElementById('captchaModal');
-            if (event.target == modal) {
-                closeModal();
-            }
+            .intro-text { text-align: left; }
         }
     </script>
-
 </body>
 </html>

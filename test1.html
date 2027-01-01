@@ -44,6 +44,7 @@
             background: rgba(0, 0, 0, 0.2);
             padding: 20px;
             border-radius: 15px;
+            text-align: left; /* Added for clarity of instructions */
         }
 
         .user-info-form {
@@ -127,7 +128,15 @@
             <h1 id="display-title">Core Values Assessment</h1>
         </div>
         <div class="intro-text">
-            Welcome to the Core Values Assessment. Please enter your details below to begin.
+            Understand your patterns in intimacy and relationships. To receive an accurate and personalized analysis, please enter your details below and answer the questions as honestly as possible.
+            <br><br>
+            <strong>Instructions:</strong>
+            <ul>
+                <li>Enter your First Name, Last Name, and Age.</li>
+                <li>Click "Start Test" to begin the assessment.</li>
+                <li>Answer all questions before proceeding to the next page.</li>
+                <li>Once finished, click "Finish" to see your results.</li>
+            </ul>
         </div>
         <div class="user-info-form">
             <input type="text" id="fname" placeholder="First Name" required>
@@ -157,7 +166,7 @@
     document.title = testTitle;
     document.getElementById('display-title').innerText = testTitle;
 
-    // --- QUESTIONS (15 Questions, Original Content, added Scores) ---
+    // --- QUESTIONS (15 Questions with Weights 1-3) ---
     const questions = [
         { q: "1. What drives your daily decisions the most?", options: [{text: "Personal growth and learning", score: 3}, {text: "Security and stability", score: 1}, {text: "Helping and connecting with others", score: 2}, {text: "Achieving high status and success", score: 3}] },
         { q: "2. How do you handle unexpected changes in your life?", options: [{text: "Adapt quickly and see it as an adventure", score: 3}, {text: "Feel anxious but try to cope", score: 1}, {text: "Seek support from loved ones", score: 2}, {text: "Analyze how it affects my long-term goals", score: 2}] },
@@ -169,7 +178,7 @@
         { q: "8. How do you approach long-term planning?", options: [{text: "Keep options open for flexibility", score: 3}, {text: "Create a secure, reliable roadmap", score: 1}, {text: "Focus on collective harmony and goals", score: 2}, {text: "Set aggressive milestones and targets", score: 3}] },
         { q: "9. What motivates you when you feel down?", options: [{text: "Discovering new perspectives", score: 3}, {text: "Returning to familiar comforts", score: 1}, {text: "Talking to someone I trust", score: 2}, {text: "Reminding myself of my ultimate goal", score: 3}] },
         { q: "10. How do you value material possessions?", options: [{text: "Tools for expression and growth", score: 3}, {text: "Means of safety and survival", score: 1}, {text: "Shared items to enjoy with others", score: 2}, {text: "Symbols of achievement", score: 3}] },
-        { q: "11. What is your approach to teamwork?", options: [{text: "I prefer independent creative freedom", score: 3}, {text: "I respect hierarchy and clear roles", score: 1}, {text: "I focus on team bonding and support", score: 2}, {text: "I like to take charge and lead", score: 3}] },
+        { q: "11. How do you approach teamwork?", options: [{text: "I prefer independent creative freedom", score: 3}, {text: "I respect hierarchy and clear roles", score: 1}, {text: "I focus on team bonding and support", score: 2}, {text: "I like to take charge and lead", score: 3}] },
         { q: "12. How do you handle criticism?", options: [{text: "Reflect on it objectively for growth", score: 3}, {text: "Take it personally and feel defensive", score: 1}, {text: "Worry about what they think of me", score: 2}, {text: "Use it as fuel to prove myself", score: 3}] },
         { q: "13. What is your core priority in relationships?", options: [{text: "Mutual intellectual stimulation", score: 3}, {text: "Loyalty and steadfast support", score: 1}, {text: "Deep emotional intimacy", score: 2}, {text: "Mutual respect and ambition", score: 3}] },
         { q: "14. How do you view risk-taking?", options: [{text: "Necessary for true discovery", score: 3}, {text: "Dangerous and to be avoided", score: 1}, {text: "Worthwhile only if loved ones are safe", score: 2}, {text: "A calculated path to high rewards", score: 3}] },
@@ -177,7 +186,7 @@
     ];
 
     let currentPage = 0;
-    const questionsPerPage = 5; 
+    const questionsPerPage = 5;
     let userAnswers = new Array(questions.length).fill(null);
     let userData = {};
 
@@ -257,4 +266,20 @@
         if (ratio >= 0.7) {
             analysis = `Based on your responses, ${userData.fname}, you demonstrate highly proactive and analytical core values. You tend to seek clarity and growth through logic and direct action.`;
         } else if (ratio >= 0.4) {
-            analysis = `${userData.fname}, your profile suggests a balanced approach. You value stability
+            analysis = `${userData.fname}, your profile suggests a balanced approach, valuing both stability and the potential for growth.`;
+        } else {
+            analysis = `${userData.fname}, your profile indicates a strong preference for stability, security, and predictable environments.`;
+        }
+
+        document.getElementById('quiz-section').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('analysis-text').innerText = analysis;
+    }
+
+    function downloadPDF() {
+        alert("PDF Generation module: This would trigger the download of your analysis for " + userData.fname);
+    }
+</script>
+
+</body>
+</html>

@@ -121,7 +121,7 @@
 
     <!-- RESULT SECTION -->
     <div id="result-section">
-        <h1 id="result-title">Your Psychological Profile</h1>
+        <h1 id="result-title">Psychological Profile</h1>
         <div id="analysis-text"></div>
         <button class="btn-download" onclick="downloadPDF()">Download Full Analysis (PDF)</button>
     </div>
@@ -300,12 +300,10 @@
             }
         });
 
-        // Sort dimensions to find primary and secondary traits
         const sortedDims = Object.entries(totals).sort((a, b) => b[1] - a[1]);
         const dominant = sortedDims[0][0];
         const secondary = sortedDims[1][0];
 
-        // Comprehensive Dynamic Analysis Dictionary
         const analysisBank = {
             growth: {
                 title: "The Explorer of Growth & Self-Actualization",
@@ -332,18 +330,20 @@
             logic: " You ground your core tendencies with structured frameworks and sharp analytical oversight."
         };
 
-        let finalAnalysisHTML = `<h3>Profile Type: ${analysisBank[dominant].title} (${userData.fname} ${userData.lname}, Age: ${userData.age})</h3><br>`;
-        finalAnalysisHTML += `<p>${analysisBank[dominant].text}</p>`;
+        // UI UPDATE: Clean, professional heading without age or exact scores
+        document.getElementById('result-title').innerText = `Psychological Profile: ${analysisBank[dominant].title}`;
+        
+        let finalAnalysisHTML = `<p>${analysisBank[dominant].text}</p>`;
         finalAnalysisHTML += `<p>${secondaryModifiers[secondary]}</p>`;
         
-        // Score breakdown for professional touch
-        finalAnalysisHTML += `<br><hr style="border:0; border-top:1px solid rgba(255,255,255,0.2); margin:15px 0;">`;
-        finalAnalysisHTML += `<p style="font-size: 0.95rem; opacity: 0.8;"><strong>Core Dimension Scores:</strong> Growth: ${totals.growth.toFixed(1)} | Security: ${totals.security.toFixed(1)} | Social: ${totals.social.toFixed(1)} | Logic: ${totals.logic.toFixed(1)}</p>`;
+        // Display the user's name beautifully at the start of analysis
+        finalAnalysisHTML = `<strong>Prepared for ${userData.fname} ${userData.lname}</strong><br><hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:15px 0;"><br>` + finalAnalysisHTML;
 
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('result-section').style.display = 'block';
         document.getElementById('analysis-text').innerHTML = finalAnalysisHTML;
         
+        // IMPORTANT: Data stays in background for PDF generation
         window.lastTestResult = {
             user: userData,
             dimensions: totals,
@@ -355,7 +355,7 @@
 
     function downloadPDF() {
         if (window.lastTestResult) {
-            alert(`Ready for PDF Export Engine!\nUser: ${window.lastTestResult.user.fname} ${window.lastTestResult.user.lname}\nPrimary Profile: ${window.lastTestResult.primaryTrait.toUpperCase()}`);
+            alert(`PDF Engine ready for: ${window.lastTestResult.user.fname} ${window.lastTestResult.user.lname}\n(Data remains hidden from UI but available for export)`);
         }
     }
 </script>

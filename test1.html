@@ -31,10 +31,6 @@
             width: 90%;
             max-width: 800px;
             padding: 40px 0;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            margin-top: 20px;
-            margin-bottom: 20px;
         }
 
         .category-header { text-align: center; margin-bottom: 30px; }
@@ -67,10 +63,11 @@
 
         .test-card {
             background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
             margin-bottom: 20px;
         }
 
@@ -90,7 +87,7 @@
         .option-label input { margin-right: 10px; }
 
         .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
-        
+
         button {
             padding: 12px 25px;
             border: none;
@@ -124,7 +121,7 @@
 </head>
 <body>
 
-<div class {container}>
+<div class="container">
     <div id="info-section">
         <div class="category-header">
             <h1 id="display-title">Core Values Assessment</h1>
@@ -190,11 +187,29 @@
                 { text: "I am comfortable with frequent changes", score: 2 },
                 { text: "I actively seek out new challenges", score: 3 }
             ]
+        },
+        {
+            q: "How do you approach new environments?",
+            options: [
+                { text: "Observe first, then participate", score: 1 },
+                { text: "Jump in and experience immediately", score: 3 },
+                { text: "Wait for an invitation", score: 0 },
+                { text: "Analyze the structure of the environment", score: 2 }
+            ]
+        },
+        {
+            q: "Which best describes your relationship with risk?",
+            options: [
+                { text: "I avoid it at all costs", score: 0 },
+                { text: "I take calculated risks", score: 2 },
+                { text: "I love high-stakes excitement", score: 3 },
+                { text: "I only take risks when necessary", score: 1 }
+            ]
         }
-        // More questions can be added following this pattern
     ];
 
     let currentPage = 0;
+    const questionsPerPage = 5; // Restored to 5 questions per page
     let userAnswers = new Array(questions.length).fill(null);
     let userData = {};
 
@@ -220,8 +235,8 @@
         const wrapper = document.getElementById('questions-wrapper');
         wrapper.innerHTML = '';
 
-        const start = currentPage * 1; // Show 1 question per page for simplicity
-        const end = Math.min(start + 1, questions.length);
+        const start = currentPage * questionsPerPage;
+        const end = Math.min(start + questionsPerPage, questions.length);
 
         for (let i = start; i < end; i++) {
             const qData = questions[i];
@@ -246,9 +261,8 @@
             wrapper.appendChild(qDiv);
         }
 
-        // Update Nav Buttons
         document.getElementById('prevBtn').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
-        document.getElementById('nextBtn').innerText = (currentPage === questions.length - 1) ? 'Finish' : 'Next';
+        document.getElementById('nextBtn').innerText = (end === questions.length) ? 'Finish' : 'Next';
     }
 
     function saveAnswer(qIdx, optIdx) {
@@ -256,12 +270,18 @@
     }
 
     function nextPage() {
-        if (userAnswers[currentPage] === null) {
-            alert("Please select an option.");
-            return;
+        const start = currentPage * questionsPerPage;
+        const end = Math.min(start + questionsPerPage, questions.length);
+
+        // Validate current page answers
+        for (let i = start; i < end; i++) {
+            if (userAnswers[i] === null) {
+                alert("Please select an option for all questions on this page.");
+                return;
+            }
         }
 
-        if (currentPage < questions.length - 1) {
+        if (currentPage < Math.ceil(questions.length / questionsPerPage) - 1) {
             currentPage++;
             renderQuestions();
         } else {
@@ -277,18 +297,22 @@
     }
 
     function finishTest() {
-        // 1. Calculate Total Score
         let totalScore = 0;
-        userAnswers.forEach((ansIdx, qIdx) => {
-            if (ansIdx !== null) {
-                totalScore += questions[qIdx].options[ansIdx].score;
+        let maxPossibleScore = 0;
+
+        questions.forEach((q, qIdx) => {
+            // Calculate max possible score for normalization
+            const maxOptionScore = Math.max(...q.options.map(o => o.score));
+            maxPossibleScore += maxOptionScore;
+
+            // Sum user's score
+            if (userAnswers[qIdx] !== null) {
+                totalScore += q.options[userAnswers[qIdx]].score;
             }
         });
 
-        // 2. Logic-Based Analysis (The Engine)
-        let analysis = "";
-        const maxPossibleScore = questions.length * 3; 
         const ratio = totalScore / maxPossibleScore;
+        let analysis = "";
 
         if (ratio >= 0.7) {
             analysis = `Based on your responses, ${userData.fname}, you demonstrate highly proactive and analytical core values. You tend to seek clarity and growth through logic and direct action.`;
@@ -298,7 +322,6 @@
             analysis = `Your results indicate a preference for traditional structures and social harmony. You find strength in stability and the wisdom of established patterns.`;
         }
 
-        // 3. Display Results
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('result-section').style.display = 'block';
         document.getElementById('result-title').innerText = `Results for ${userData.fname} ${userData.lname}`;

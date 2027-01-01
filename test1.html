@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Core Values Assessment | My Life Pattern</title>
-    <!-- Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -16,7 +15,7 @@
             --accent: #7b5db3;
         }
 
-        /* --- 1. MAIN WEBSITE UI STYLES --- */
+        /* --- 1. ORIGINAL UI STYLES (UNCHANGED) --- */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
@@ -30,24 +29,20 @@
 
         #app-container {
             width: 90%;
-            max-width: 500px; /* محدود کردن عرض برای زیبایی بیشتر */
+            max-width: 600px;
             background: rgba(255, 255, 255, 0.05);
-            padding: 40px;
+            padding: 30px;
             border-radius: 15px;
             box-shadow: 0 8px 32px rgba(0,0,0,0.3);
             text-align: center;
         }
 
-        .input-group { 
-            margin-bottom: 20px; 
-            text-align: left; /* تراز متن برچسب‌ها به چپ */
-        }
-        .input-group label { 
-            display: block; 
-            margin-bottom: 8px; 
-            font-size: 0.9rem; 
-            opacity: 0.9;
-        }
+        .profile-header { margin-bottom: 25px; }
+        .profile-header h2 { font-size: 1.2rem; opacity: 0.8; }
+        .profile-header p { font-size: 1.5rem; font-weight: bold; margin: 5px 0; }
+
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; }
         .input-group input {
             width: 100%;
             padding: 12px;
@@ -56,71 +51,41 @@
             background: var(--input-bg);
             color: var(--text-dark);
             font-size: 1rem;
-            box-sizing: border-box; /* جلوگیری از بیرون زدگی */
         }
 
-        .question-card { 
-            margin-bottom: 25px; 
-            text-align: left; 
-        }
-        .question-text { 
-            font-size: 1.1rem; 
-            margin-bottom: 15px; 
-            line-height: 1.4; 
-            font-weight: 500;
-        }
-        .options-container { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 10px; 
-        }
+        .question-card { margin-bottom: 25px; text-align: left; }
+        .question-text { font-size: 1.1rem; margin-bottom: 15px; line-height: 1.4; }
+        .options-container { display: flex; flex-direction: column; gap: 10px; }
         
         .option-btn {
-            padding: 12px 18px;
+            padding: 12px 20px;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 8px;
             color: white;
             cursor: pointer;
             text-align: left;
-            transition: 0.2s;
-            font-size: 1rem;
+            transition: 0.3s;
         }
-        .option-btn:hover { background: rgba(255, 255, 255, 0.2); }
-        .option-btn.selected { 
-            background: var(--accent); 
-            border-color: white; 
-        }
+        .option-btn:hover { background: var(--accent); }
+        .option-btn.selected { background: var(--accent); border-color: white; }
 
-        .nav-btns { 
-            display: flex; 
-            justify-content: space-between; 
-            margin-top: 30px; 
-        }
-        .nav-btn {
-            padding: 10px 25px;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1rem;
-        }
+        .nav-btns { display: flex; justify-content: space-between; margin-top: 30px; }
+        .nav-btn { padding: 10px 25px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; }
         .prev-btn { background: #666; color: white; }
         .next-btn { background: var(--accent); color: white; }
 
-        /* --- 2. HIDDEN PDF TEMPLATE STYLES --- */
-        /* این بخش فقط در هنگام چاپ فعال است و به سایت اثر نمی‌گذارد */
-        #pdf-wrapper {
-            display: none; /* در سایت مخفی است */
-        }
+        /* --- 2. PDF TEMPLATE STYLES (FIXED) --- */
+        #pdf-wrapper { display: none; } /* Hidden in browser */
 
         .pdf-page {
             width: 800px;
-            padding: 50px;
+            padding: 50px; /* Symmetric Padding */
             background: white;
             color: #333;
             position: relative;
             box-sizing: border-box;
+            overflow: hidden;
         }
 
         .pdf-watermark {
@@ -129,11 +94,11 @@
             left: 50%;
             transform: translate(-50%, -50%) rotate(-45deg);
             font-size: 80px;
-            color: rgba(0, 0, 0, 0.05);
+            color: rgba(0, 0, 0, 0.05); /* Very faint */
             font-weight: bold;
             white-space: nowrap;
-            pointer-events: none;
             z-index: 0;
+            pointer-events: none;
         }
 
         .pdf-header {
@@ -142,38 +107,30 @@
             align-items: center;
             border-bottom: 2px solid #432c6e;
             padding-bottom: 15px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             z-index: 1;
             position: relative;
         }
         .pdf-logo { height: 50px; }
 
-        .pdf-info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            margin-bottom: 30px;
-            font-size: 14px;
-        }
+        .pdf-info { margin-bottom: 30px; font-size: 14px; z-index: 1; position: relative; }
 
-        .analysis-item {
-            margin-bottom: 15px;
+        .pdf-analysis-section { margin-top: 30px; z-index: 1; position: relative; }
+        .dimension-box {
+            margin-bottom: 20px;
             padding: 15px;
-            background: #f4f4f4;
-            border-left: 5px solid #432c6e;
+            border-left: 4px solid #432c6e;
+            background: #f9f9f9;
         }
-        .analysis-title { font-weight: bold; color: #432c6e; margin-bottom: 5px; }
+        .dimension-title { font-weight: bold; color: #432c6e; font-size: 16px; margin-bottom: 5px; }
 
-        .chart-box {
-            width: 100%;
-            height: 300px;
-            margin: 30px 0;
-        }
+        .chart-container { width: 100%; height: 300px; margin: 20px 0; z-index: 1; position: relative; }
 
         .pdf-footer {
-            margin-top: 50px;
+            margin-top: 40px;
             text-align: center;
             font-size: 12px;
-            color: #999;
+            color: #777;
             border-top: 1px solid #eee;
             padding-top: 15px;
         }
@@ -181,11 +138,9 @@
 </head>
 <body>
 
-    <!-- MAIN APP UI -->
     <div id="app-container">
-        <!-- Screen 1: Setup -->
         <div id="setup-screen">
-            <h1 style="margin-bottom:30px;">Core Values Assessment</h1>
+            <h1>Core Values Assessment</h1>
             <div class="input-group">
                 <label>First Name</label>
                 <input type="text" id="ui-fname">
@@ -201,10 +156,9 @@
             <button class="nav-btn next-btn" style="width:100%;" onclick="startTest()">Start Assessment</button>
         </div>
 
-        <!-- Screen 2: Testing -->
         <div id="test-screen" style="display: none;">
             <div class="profile-header">
-                <h2 id="display-title">Assessment</h2>
+                <h2 id="display-title">Core Values Assessment</h2>
                 <p id="display-user"></p>
             </div>
             <div id="question-area"></div>
@@ -214,39 +168,38 @@
             </div>
         </div>
 
-        <!-- Screen 3: Results -->
         <div id="result-screen" style="display: none;">
-            <h2 style="margin-bottom:20px;">Complete!</h2>
-            <p style="margin-bottom:30px;">Your assessment is processed. Download your report below.</p>
-            <button class="nav-btn next-btn" style="width:100%;" onclick="generatePDF()">Download PDF Report</button>
+            <h2>Assessment Complete</h2>
+            <p>Your profile is ready.</p>
+            <button class="nav-btn next-btn" style="width:100%;" onclick="generatePDF()">Download Official PDF Report</button>
         </div>
     </div>
 
-    <!-- HIDDEN PDF TEMPLATE (For Printing Only) -->
+    <!-- HIDDEN PDF TEMPLATE -->
     <div id="pdf-wrapper">
         <div id="pdf-export-area" class="pdf-page">
             <div class="pdf-watermark">MY LIFE PATTERN</div>
-            
             <div class="pdf-header">
                 <img src="https://uploadkon.ir/uploads/d46030_26logo-life-pattern.png" class="pdf-logo">
                 <div style="text-align: right;">
-                    <div id="pdf-title" style="font-weight:bold; font-size:18px;"></div>
-                    <div style="font-size:12px; color:#666;">Official Psychological Report</div>
+                    <div id="pdf-test-name" style="font-weight: bold; font-size: 18px;"></div>
+                    <div style="font-size: 12px; color: #666;">Official Psychological Report</div>
                 </div>
             </div>
 
-            <div class="pdf-info-grid">
-                <div><strong>Name:</strong> <span id="pdf-name"></span></div>
-                <div><strong>Age:</strong> <span id="pdf-age"></span></div>
-                <div><strong>Date:</strong> <span id="pdf-date"></span></div>
+            <div class="pdf-info">
+                <p><strong>Name:</strong> <span id="pdf-name"></span></p>
+                <p><strong>Age:</strong> <span id="pdf-age"></span></p>
+                <p><strong>Date:</strong> <span id="pdf-date"></span></p>
             </div>
 
-            <div class="chart-box">
+            <div class="chart-container">
                 <canvas id="pdfChart"></canvas>
             </div>
 
-            <div id="pdf-analysis-content">
-                <!-- Analysis items will be injected here -->
+            <div class="pdf-analysis-section">
+                <h3 style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">Comprehensive Analysis</h3>
+                <div id="pdf-analysis-results"></div>
             </div>
 
             <div class="pdf-footer">
@@ -273,9 +226,9 @@
                     { t: "Maintaining stability", scores: { security: 3, logic: 1, social: 1, growth: 0 } },
                     { t: "Pushing boundaries", scores: { growth: 3, social: 1, logic: 1, security: 0 } }
                 ]}
-                // ... User can add more questions here
+                // Add more questions here...
             ],
-            // Adding dummy questions to reach 15 for the logic to work
+            // Fill remaining questions for demo
             dummyCount: 13,
             analysisLibrary: {
                 growth: "Your drive for expansion and novelty is prominent. You thrive in environments that offer continuous learning.",
@@ -285,7 +238,7 @@
             }
         };
 
-        // Fill dummy questions for demonstration
+        // Fill dummy
         for(let i=0; i<testConfig.dummyCount; i++) {
             testConfig.questions.push(testConfig.questions[0]);
         }
@@ -300,9 +253,7 @@
             user.fname = document.getElementById('ui-fname').value;
             user.lname = document.getElementById('ui-lname').value;
             user.age = document.getElementById('ui-age').value;
-
-            if(!user.fname || !user.lname || !user.age) return alert("Please fill all fields");
-
+            if(!user.fname || !user.lname || !user.age) return alert("Fill all fields");
             document.getElementById('setup-screen').style.display = 'none';
             document.getElementById('test-screen').style.display = 'block';
             document.getElementById('display-user').innerText = `${user.fname} ${user.lname}, Age ${user.age}`;
@@ -319,21 +270,13 @@
                 const qData = testConfig.questions[i];
                 const qDiv = document.createElement('div');
                 qDiv.className = 'question-card';
-                
                 const optionsHtml = qData.options.map((opt, optIdx) => `
                     <button class="option-btn ${answers[i] === optIdx ? 'selected' : ''}" 
-                            onclick="selectOption(${i}, ${optIdx})">
-                        ${opt.t}
-                    </button>
+                            onclick="selectOption(${i}, ${optIdx})">${opt.t}</button>
                 `).join('');
-
-                qDiv.innerHTML = `
-                    <div class="question-text">${i + 1}. ${qData.q}</div>
-                    <div class="options-container">${optionsHtml}</div>
-                `;
+                qDiv.innerHTML = `<div class="question-text">${i + 1}. ${qData.q}</div><div class="options-container">${optionsHtml}</div>`;
                 area.appendChild(qDiv);
             }
-
             document.getElementById('btn-prev').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
             document.getElementById('btn-next').innerText = endIdx === testConfig.questions.length ? 'Finish' : 'Next';
         }
@@ -347,9 +290,8 @@
             const startIdx = currentPage * itemsPerPage;
             const endIdx = Math.min(startIdx + itemsPerPage, testConfig.questions.length);
             for(let i = startIdx; i < endIdx; i++) {
-                if(answers[i] === null) return alert("Please answer all questions.");
+                if(answers[i] === null) return alert("Answer all questions.");
             }
-
             if (endIdx < testConfig.questions.length) {
                 currentPage++;
                 renderQuestion();
@@ -360,33 +302,37 @@
         }
 
         function prevPage() {
-            if(currentPage > 0) {
-                currentPage--;
-                renderQuestion();
-            }
+            if(currentPage > 0) { currentPage--; renderQuestion(); }
         }
 
         // --- PDF ENGINE ---
+        function calculateScores() {
+            let totals = { growth: 0, security: 0, social: 0, logic: 0 };
+            answers.forEach((ansIdx, qIdx) => {
+                if(ansIdx !== null) {
+                    const scores = testConfig.questions[qIdx].options[ansIdx].scores;
+                    for(let dim in scores) totals[dim] += scores[dim];
+                }
+            });
+            return totals;
+        }
+
         function generatePDF() {
             const totals = calculateScores();
-            
-            // Populate PDF data
-            document.getElementById('pdf-title').innerText = testConfig.title;
+            document.getElementById('pdf-test-name').innerText = testConfig.title;
             document.getElementById('pdf-name').innerText = `${user.fname} ${user.lname}`;
             document.getElementById('pdf-age').innerText = user.age;
             document.getElementById('pdf-date').innerText = new Date().toLocaleDateString();
 
-            // Populate Analysis
-            const analysisDiv = document.getElementById('pdf-analysis-content');
+            const analysisDiv = document.getElementById('pdf-analysis-results');
             analysisDiv.innerHTML = '';
             for(let dim in testConfig.analysisLibrary) {
                 const box = document.createElement('div');
-                box.className = 'analysis-item';
-                box.innerHTML = `<div class="analysis-title">${dim.toUpperCase()}</div><div>${testConfig.analysisLibrary[dim]}</div>`;
+                box.className = 'dimension-box';
+                box.innerHTML = `<div class="dimension-title">${dim.toUpperCase()}</div><div>${testConfig.analysisLibrary[dim]}</div>`;
                 analysisDiv.appendChild(box);
             }
 
-            // Prepare Chart
             const ctx = document.getElementById('pdfChart').getContext('2d');
             if (window.myChart) window.myChart.destroy();
             window.myChart = new Chart(ctx, {
@@ -394,7 +340,7 @@
                 data: {
                     labels: ['Growth', 'Security', 'Social', 'Logic'],
                     datasets: [{
-                        label: 'User Profile',
+                        label: 'Profile',
                         data: [totals.growth, totals.security, totals.social, totals.logic],
                         backgroundColor: 'rgba(67, 44, 110, 0.2)',
                         borderColor: '#432c6e',
@@ -404,7 +350,6 @@
                 options: { maintainAspectRatio: false }
             });
 
-            // Trigger Print
             setTimeout(() => {
                 const element = document.getElementById('pdf-export-area');
                 const opt = {
@@ -416,17 +361,6 @@
                 };
                 html2pdf().set(opt).from(element).save();
             }, 600);
-        }
-
-        function calculateScores() {
-            let totals = { growth: 0, security: 0, social: 0, logic: 0 };
-            answers.forEach((ansIdx, qIdx) => {
-                if(ansIdx !== null) {
-                    const scores = testConfig.questions[qIdx].options[ansIdx].scores;
-                    for(let dim in scores) totals[dim] += scores[dim];
-                }
-            });
-            return totals;
         }
     </script>
 </body>

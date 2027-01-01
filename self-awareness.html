@@ -1,104 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Profiles | My Life Pattern</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #5e2aab 0%, #3d148c 100%);
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-main: #ffffff;
+            --accent-yellow: #ffce00;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px 0;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .category-header h1 { font-size: 2.5rem; margin-bottom: 15px; }
+        
+        .intro-text {
+            text-align: left;
+            line-height: 1.6;
+            opacity: 0.9;
+            font-size: 1rem;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .tests-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .test-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-yellow);
+        }
+
+        .test-info h3 { margin: 0 0 5px 0; font-size: 1.3rem; }
+        .test-info p { margin: 0; font-size: 0.9rem; opacity: 0.7; }
+
+        .price-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-free { background: rgba(0, 255, 127, 0.2); color: #00ff7f; }
+        .badge-paid { background: rgba(255, 206, 0, 0.2); color: var(--accent-yellow); }
+
+        .btn-select {
+            background: var(--accent-yellow);
+            color: #2d1b4d;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-select:hover { background: #ffffff; transform: scale(1.05); }
+
+        /* Modal / Captcha Style */
+        .captcha-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .captcha-content {
+            background: #fff;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        .captcha-content h3 { margin-bottom: 20px; }
+        .captcha-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .captcha-content button {
+            width: 100%;
+            padding: 12px;
+            background: #5e2aab;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        .back-link:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="category-header">
+        <h1>Personality Profiles</h1>
+    </div>
+
+    <div class="intro-text">
+        Explore your inner landscape with our scientifically-grounded assessments. 
+        All tests are curated from established psychological patterns to provide you with meaningful insights. 
+        Click <strong>"Select"</strong> to start your journey.
+    </div>
+
     <div class="tests-list">
         <!-- LEVEL 1: FREE -->
         <div class="test-card" onclick="openCaptcha('test1.html')">
             <div class="test-info">
                 <h3>Core Values Assessment</h3>
                 <p>Discover the fundamental principles guiding your life.</p>
-            </div >
+            </div>
             <span class="price-badge badge-free">FREE</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <div class="test-card" onclick="openCaptcha('test2.html')">
             <div class="test-info">
                 <h3>Attachment Style Quiz</h3>
                 <p>Understand your emotional patterns in relationships.</p>
-            </div >
+            </div>
             <span class="price-badge badge-free">FREE</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <!-- LEVEL 2: $0.30 -->
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/eq-test.html')">
             <div class="test-info">
                 <h3>Emotional Intelligence (EQ)</h3>
                 <p>Measure your ability to manage emotions.</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.30</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/resilience.html')">
             <div class="test-info">
                 <h3>Resilience Quotient</h3>
                 <p>Assess your strength in overcoming adversity.</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.30</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/locus-of-control.html')">
             <div class="test-info">
                 <h3>Locus of Control</h3>
                 <p>Are you in control or is life controlling you?</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.30</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/mindfulness.html')">
             <div class="test-info">
                 <h3>Mindfulness & Presence</h3>
                 <p>How much are you living in the "now"?</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.30</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <!-- LEVEL 3: $0.50 -->
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/cognitive-bias.html')">
             <div class="test-info">
                 <h3>Cognitive Bias Inventory</h3>
                 <p>Identify the mental shortcuts distorting reality.</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.50</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/blind-spots.html')">
             <div class="test-info">
                 <h3>Strengths & Blind Spots</h3>
                 <p>Comprehensive map of your conscious and unconscious traits.</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.50</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/self-concept.html')">
             <div class="test-info">
                 <h3>Self-Concept Clarity</h3>
                 <p>How stable and clear is your sense of self?</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.50</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <div class="test-card" onclick="openCaptcha('tests/self-awareness/motivation.html')">
             <div class="test-info">
                 <h3>Motivation Profile</h3>
                 <p>Deep analysis of your intrinsic vs extrinsic drivers.</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.50</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
 
         <!-- LEVEL 4: $0.70 (DISC TEST) -->
         <div class="test-card" onclick="openCaptcha('disc-test.html')">
             <div class="test-info">
                 <h3>DISC Personality Test</h3>
                 <p>Comprehensive behavioral and personality profile.</p>
-            </div >
+            </div>
             <span class="price-badge badge-paid">$0.70</span>
             <button class="btn-select">Select</button>
-        </div >
+        </div>
     </div>
+
+    <div class="back-container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+</div>
+
+<!-- Captcha Modal -->
+<div id="captchaModal" class="captcha-modal">
+    <div class="captcha-content">
+        <h3>Verify You Are Human</h3>
+        <p id="captcha-question">What is 5 + 3?</p>
+        <input type="number" id="captcha-answer" placeholder="Your answer">
+        <button onclick="verifyCaptcha()">Verify & Continue</button>
+    </div>
+</div>
+
+<script>
+    let targetUrl = "";
+    let correctAnswer = 0;
+
+    function openCaptcha(url) {
+        targetUrl = url;
+        const num1 = Math.floor(Math.random() * 10) + 1;
+        const num2 = Math.floor(Math.random() * 10) + 1;
+        correctAnswer = num1 + num2;
+        
+        document.getElementById('captcha-question').innerText = `What is ${num1} + ${num2}?`;
+        document.getElementById('captcha-answer').value = "";
+        document.getElementById('captchaModal').style.display = 'flex';
+    }
+
+    function verifyCaptcha() {
+        const userAnswer = parseInt(document.getElementById('captcha-answer').value);
+        if (userAnswer === correctAnswer) {
+            window.location.href = targetUrl;
+        } else {
+            alert("Incorrect answer. Please try again.");
+        }
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('captchaModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>

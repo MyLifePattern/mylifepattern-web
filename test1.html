@@ -257,18 +257,4 @@
         if (ratio >= 0.7) {
             analysis = `Based on your responses, ${userData.fname}, you demonstrate highly proactive and analytical core values. You tend to seek clarity and growth through logic and direct action.`;
         } else if (ratio >= 0.4) {
-            analysis = `${userData.fname}, your profile suggests a balanced approach. You value stability but are capable of adapting when necessary. Your decision-making is a mix of intuition and experience.`;
-        } else {
-            analysis = `Your results indicate a preference for traditional structures and social harmony. You find strength in stability and the wisdom of established patterns.`;
-        }
-
-        document.getElementById('quiz-section').style.display = 'none';
-        document.getElementById('result-section').style.display = 'block';
-        document.getElementById('result-title').innerText = `Results for ${userData.fname} ${userData.lname}`;
-        document.getElementById('analysis-text').innerText = analysis;
-    }
-
-    function downloadPDF() { alert("PDF Engine connection coming soon."); }
-</script>
-</body>
-</html>
+            analysis = `${userData.fname}, your profile suggests a balanced approach. You value stability

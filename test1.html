@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Core Values Assessment | My Life Pattern</title>
+    <!-- Include html2pdf library for client-side PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
             --bg-color: #432c6e;
@@ -40,7 +42,6 @@
             background: rgba(0, 0, 0, 0.2);
             padding: 25px;
             border-radius: 15px;
-            display: block; /* Ensure visibility */
         }
 
         .intro-text strong { color: var(--accent-color); }
@@ -87,6 +88,37 @@
         #result-section { text-align: center; background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 20px; }
         #analysis-text { margin: 20px 0; line-height: 1.8; font-size: 1.1rem; text-align: left; }
         .btn-download { background: #007bff; color: white; margin-top: 20px; }
+
+        /* Hidden PDF Export Template Styling (Official White Background with Watermark) */
+        #pdf-template {
+            display: none;
+            background: #ffffff;
+            color: #2c2c2c;
+            width: 210mm;
+            padding: 20mm;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            position: relative;
+        }
+        .pdf-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 6rem;
+            color: rgba(67, 44, 110, 0.03);
+            font-weight: bold;
+            z-index: 0;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .pdf-content { position: relative; z-index: 1; }
+        .pdf-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #432c6e; padding-bottom: 15px; margin-bottom: 20px; }
+        .pdf-logo { font-size: 1.5rem; font-weight: bold; color: #432c6e; }
+        .pdf-title { font-size: 1.4rem; color: #432c6e; font-weight: bold; margin-bottom: 15px; text-align: center; }
+        .pdf-user-info { background: #f8f9fa; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.95rem; border-left: 4px solid #432c6e; }
+        .pdf-section-title { font-size: 1.1rem; font-weight: bold; color: #432c6e; margin-top: 20px; margin-bottom: 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        .pdf-qa-item { margin-bottom: 10px; font-size: 0.9rem; }
+        .pdf-footer { margin-top: 30px; text-align: center; font-size: 0.85rem; color: #666; border-top: 1px solid #eee; padding-top: 15px; }
     </style>
 </head>
 <body>
@@ -127,9 +159,36 @@
 
     <!-- RESULT SECTION -->
     <div id="result-section">
-        <!-- Removed Title as per request -->
         <div id="analysis-text"></div>
         <button class="btn-download" onclick="downloadPDF()">Download Full Analysis (PDF)</button>
+    </div>
+</div>
+
+<!-- HIDDEN PDF TEMPLATE (Official & Watermarked) -->
+<div id="pdf-template">
+    <div class="pdf-watermark">MY LIFE PATTERN</div>
+    <div class="pdf-content">
+        <div class="pdf-header">
+            <div class="pdf-logo">My Life Pattern</div>
+            <div style="font-size: 0.9rem; color: #555;">Official Psychological Report</div>
+        </div>
+        <div class="pdf-title">Psychological Profile: Core Values Assessment</div>
+        
+        <div class="pdf-user-info" id="pdf-user-details"></div>
+
+        <div class="pdf-section-title">Comprehensive Analysis & Summary</div>
+        <div id="pdf-analysis-body" style="line-height: 1.6; font-size: 0.95rem; margin-bottom: 20px;"></div>
+
+        <div class="pdf-section-title">Dimensional Breakdown (Chart Metrics)</div>
+        <div id="pdf-chart-body" style="margin-bottom: 20px; font-size: 0.9rem;"></div>
+
+        <div class="pdf-section-title">Responses Record</div>
+        <div id="pdf-qa-body"></div>
+
+        <div class="pdf-footer">
+            <p>Contact Support: mylifepattern2027@gmail.com</p>
+            <p style="margin-top: 5px;">© 2027 Meysam Beheshti. All rights reserved.</p>
+        </div>
     </div>
 </div>
 
@@ -336,32 +395,60 @@
             logic: " You ground your core tendencies with structured frameworks and sharp analytical oversight."
         };
 
-        // UI UPDATE: Removed title and just show user name + analysis
         document.getElementById('result-section').style.display = 'block';
         document.getElementById('quiz-section').style.display = 'none';
 
         let finalAnalysisHTML = `<strong style="font-size: 1.5rem; color: var(--accent-color); display: block; margin-bottom: 10px;">${userData.fname} ${userData.lname}</strong>`;
         finalAnalysisHTML += `<hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:15px 0;"><br>`;
-        finalAnalysisHTML += `<p>${analysisBank[dominant].text}</p>`;
-        finalAnalysisHTML += `<p>${secondaryModifiers[secondary]}</p>`;
+        finalAnalysisHTML += `<p><strong>Primary Trait:</strong> ${analysisBank[dominant].title}</p>`;
+        finalAnalysisHTML += `<p style="margin-top:10px;">${analysisBank[dominant].text}</p>`;
+        finalAnalysisHTML += `<p style="margin-top:10px;">${secondaryModifiers[secondary]}</p>`;
 
         document.getElementById('analysis-text').innerHTML = finalAnalysisHTML;
         
-        // Data kept for PDF engine
-        window.lastTestResult = {
-            user: userData,
-            dimensions: totals,
-            primaryTitle: analysisBank[dominant].title, 
-            primaryTrait: dominant,
-            secondaryTrait: secondary,
-            analysisHtml: finalAnalysisHTML
-        };
+        // Prepare hidden PDF template data
+        document.getElementById('pdf-user-details').innerHTML = `
+            <strong>Name:</strong> ${userData.fname} ${userData.lname} | <strong>Age:</strong> ${userData.age}
+        `;
+
+        document.getElementById('pdf-analysis-body').innerHTML = `
+            <p><strong>Primary Orientation:</strong> ${analysisBank[dominant].title}</p>
+            <p style="margin-top:8px;">${analysisBank[dominant].text}</p>
+            <p style="margin-top:8px;">${secondaryModifiers[secondary]}</p>
+        `;
+
+        // Chart / Metrics representation
+        let chartHTML = '';
+        for (let [dim, score] of sortedDims) {
+            chartHTML += `<div style="margin-bottom: 5px;"><strong>${dim.toUpperCase()}:</strong> ${score.toFixed(1)} points</div>`;
+        }
+        document.getElementById('pdf-chart-body').innerHTML = chartHTML;
+
+        // QA Record for PDF
+        let qaHTML = '';
+        questions.forEach((q, idx) => {
+            const ansIdx = userAnswers[idx];
+            const ansText = q.options[ansIdx].text;
+            qaHTML += `<div class="pdf-qa-item"><strong>${q.q}</strong><br><em>Answer:</em> ${ansText}</div>`;
+        });
+        document.getElementById('pdf-qa-body').innerHTML = qaHTML;
     }
 
     function downloadPDF() {
-        if (window.lastTestResult) {
-            alert(`PDF Engine ready for: ${window.lastTestResult.user.fname} ${window.lastTestResult.user.lname}\n(All official data being passed to PDF generator)`);
-        }
+        const element = document.getElementById('pdf-template');
+        element.style.display = 'block';
+        
+        const opt = {
+            margin:       10,
+            filename:     `MyLifePattern_Core_Values_${userData.lname || 'Report'}.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().from(element).set(opt).save().then(() => {
+            element.style.display = 'none';
+        });
     }
 </script>
 

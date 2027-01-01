@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Core Values Assessment | My Life Pattern</title>
+    <!-- Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
+        /* --- 1. ORIGINAL UI STYLES (STRICTLY PRESERVED) --- */
         :root {
             --bg-color: #432c6e;
             --input-bg: #ffffff;
@@ -15,7 +18,6 @@
             --accent: #7b5db3;
         }
 
-        /* --- 1. ORIGINAL UI STYLES (UNCHANGED) --- */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
@@ -51,6 +53,7 @@
             background: var(--input-bg);
             color: var(--text-dark);
             font-size: 1rem;
+            box-sizing: border-box;
         }
 
         .question-card { margin-bottom: 25px; text-align: left; }
@@ -75,33 +78,36 @@
         .prev-btn { background: #666; color: white; }
         .next-btn { background: var(--accent); color: white; }
 
-        /* --- 2. PDF TEMPLATE STYLES (FIXED) --- */
-        #pdf-wrapper { display: none; } /* Hidden in browser */
+        /* --- 2. ISOLATED PDF TEMPLATE STYLES (ZERO LEAKAGE) --- */
+        #pdf-template-container {
+            display: none; /* Hidden from UI */
+        }
 
-        .pdf-page {
+        /* These styles only apply to elements inside the template */
+        #pdf-template-container .pdf-page {
             width: 800px;
-            padding: 50px; /* Symmetric Padding */
+            padding: 50px;
             background: white;
             color: #333;
             position: relative;
             box-sizing: border-box;
-            overflow: hidden;
+            font-family: serif;
         }
 
-        .pdf-watermark {
+        #pdf-template-container .pdf-watermark {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) rotate(-45deg);
             font-size: 80px;
-            color: rgba(0, 0, 0, 0.05); /* Very faint */
+            color: rgba(0, 0, 0, 0.05);
             font-weight: bold;
             white-space: nowrap;
             z-index: 0;
             pointer-events: none;
         }
 
-        .pdf-header {
+        #pdf-template-container .pdf-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -111,33 +117,57 @@
             z-index: 1;
             position: relative;
         }
-        .pdf-logo { height: 50px; }
 
-        .pdf-info { margin-bottom: 30px; font-size: 14px; z-index: 1; position: relative; }
+        #pdf-template-container .pdf-logo { height: 50px; }
 
-        .pdf-analysis-section { margin-top: 30px; z-index: 1; position: relative; }
-        .dimension-box {
-            margin-bottom: 20px;
-            padding: 15px;
-            border-left: 4px solid #432c6e;
-            background: #f9f9f9;
+        #pdf-template-container .pdf-info {
+            margin-bottom: 30px;
+            font-size: 14px;
+            z-index: 1;
+            position: relative;
         }
-        .dimension-title { font-weight: bold; color: #432c6e; font-size: 16px; margin-bottom: 5px; }
 
-        .chart-container { width: 100%; height: 300px; margin: 20px 0; z-index: 1; position: relative; }
+        #pdf-template-container .chart-area {
+            width: 100%;
+            height: 300px;
+            margin: 20px 0;
+            z-index: 1;
+            position: relative;
+        }
 
-        .pdf-footer {
+        #pdf-template-container .analysis-box {
+            margin-top: 30px;
+            z-index: 1;
+            position: relative;
+        }
+
+        #pdf-template-container .dimension-result {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-left: 4px solid #432c6e;
+            background: #f4f4f4;
+        }
+
+        #pdf-template-container .dimension-label {
+            font-weight: bold;
+            color: #432c6e;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        #pdf-template-container .pdf-footer {
             margin-top: 40px;
             text-align: center;
-            font-size: 12px;
-            color: #777;
+            font-size: 11px;
+            color: #888;
             border-top: 1px solid #eee;
-            padding-top: 15px;
+            padding-top: 10px;
         }
     </style>
 </head>
 <body>
 
+    <!-- UI SECTION -->
     <div id="app-container">
         <div id="setup-screen">
             <h1>Core Values Assessment</h1>
@@ -171,35 +201,36 @@
         <div id="result-screen" style="display: none;">
             <h2>Assessment Complete</h2>
             <p>Your profile is ready.</p>
-            <button class="nav-btn next-btn" style="width:100%;" onclick="generatePDF()">Download Official PDF Report</button>
+            <button class="nav-btn next-btn" style="width:100%;" onclick="triggerPdfGeneration()">Download Official PDF Report</button>
         </div>
     </div>
 
-    <!-- HIDDEN PDF TEMPLATE -->
-    <div id="pdf-wrapper">
-        <div id="pdf-export-area" class="pdf-page">
+    <!-- HIDDEN PDF TEMPLATE (THE ENGINE) -->
+    <div id="pdf-template-container">
+        <div class="pdf-page" id="pdf-capture-target">
             <div class="pdf-watermark">MY LIFE PATTERN</div>
+            
             <div class="pdf-header">
                 <img src="https://uploadkon.ir/uploads/d46030_26logo-life-pattern.png" class="pdf-logo">
                 <div style="text-align: right;">
-                    <div id="pdf-test-name" style="font-weight: bold; font-size: 18px;"></div>
+                    <div id="pdf-title-text" style="font-weight: bold; font-size: 18px;"></div>
                     <div style="font-size: 12px; color: #666;">Official Psychological Report</div>
                 </div>
             </div>
 
             <div class="pdf-info">
-                <p><strong>Name:</strong> <span id="pdf-name"></span></p>
-                <p><strong>Age:</strong> <span id="pdf-age"></span></p>
-                <p><strong>Date:</strong> <span id="pdf-date"></span></p>
+                <p><strong>Name:</strong> <span id="pdf-name-val"></span></p>
+                <p><strong>Age:</strong> <span id="pdf-age-val"></span></p>
+                <p><strong>Date:</strong> <span id="pdf-date-val"></span></p>
             </div>
 
-            <div class="chart-container">
-                <canvas id="pdfChart"></canvas>
+            <div class="chart-area">
+                <canvas id="pdf-radar-chart"></canvas>
             </div>
 
-            <div class="pdf-analysis-section">
+            <div class="analysis-box">
                 <h3 style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">Comprehensive Analysis</h3>
-                <div id="pdf-analysis-results"></div>
+                <div id="pdf-analysis-content"></div>
             </div>
 
             <div class="pdf-footer">
@@ -210,7 +241,7 @@
     </div>
 
     <script>
-        // --- DATA ---
+        // --- 1. DATA & CONFIG ---
         const testConfig = {
             title: "Core Values Assessment",
             questions: [
@@ -226,10 +257,8 @@
                     { t: "Maintaining stability", scores: { security: 3, logic: 1, social: 1, growth: 0 } },
                     { t: "Pushing boundaries", scores: { growth: 3, social: 1, logic: 1, security: 0 } }
                 ]}
-                // Add more questions here...
+                // ... The rest of the questions will be handled by the dummy filler
             ],
-            // Fill remaining questions for demo
-            dummyCount: 13,
             analysisLibrary: {
                 growth: "Your drive for expansion and novelty is prominent. You thrive in environments that offer continuous learning.",
                 security: "You value stability and predictable outcomes, providing a grounding force in uncertain times.",
@@ -238,22 +267,24 @@
             }
         };
 
-        // Fill dummy
-        for(let i=0; i<testConfig.dummyCount; i++) {
+        // Dummy filler to match user's 15-question requirement
+        for(let i=0; i<13; i++) {
             testConfig.questions.push(testConfig.questions[0]);
         }
 
-        // --- APP LOGIC ---
+        // --- 2. APP STATE ---
         let currentPage = 0;
         let user = { fname: '', lname: '', age: '' };
         let answers = Array(testConfig.questions.length).fill(null);
         const itemsPerPage = 5;
 
+        // --- 3. UI LOGIC ---
         function startTest() {
             user.fname = document.getElementById('ui-fname').value;
             user.lname = document.getElementById('ui-lname').value;
             user.age = document.getElementById('ui-age').value;
-            if(!user.fname || !user.lname || !user.age) return alert("Fill all fields");
+            if(!user.fname || !user.lname || !user.age) return alert("Please fill all details.");
+            
             document.getElementById('setup-screen').style.display = 'none';
             document.getElementById('test-screen').style.display = 'block';
             document.getElementById('display-user').innerText = `${user.fname} ${user.lname}, Age ${user.age}`;
@@ -290,7 +321,7 @@
             const startIdx = currentPage * itemsPerPage;
             const endIdx = Math.min(startIdx + itemsPerPage, testConfig.questions.length);
             for(let i = startIdx; i < endIdx; i++) {
-                if(answers[i] === null) return alert("Answer all questions.");
+                if(answers[i] === null) return alert("Please answer all questions on this page.");
             }
             if (endIdx < testConfig.questions.length) {
                 currentPage++;
@@ -305,7 +336,61 @@
             if(currentPage > 0) { currentPage--; renderQuestion(); }
         }
 
-        // --- PDF ENGINE ---
+        // --- 4. PDF ENGINE LOGIC (ISOLATED) ---
+        function triggerPdfGeneration() {
+            const totals = calculateScores();
+            
+            // Prepare Template Data
+            document.getElementById('pdf-title-text').innerText = testConfig.title;
+            document.getElementById('pdf-name-val').innerText = `${user.fname} ${user.lname}`;
+            document.getElementById('pdf-age-val').innerText = user.age;
+            document.getElementById('pdf-date-val').innerText = new Date().toLocaleDateString();
+
+            // Prepare Analysis Text
+            const analysisContainer = document.getElementById('pdf-analysis-content');
+            analysisContainer.innerHTML = '';
+            for(let dim in testConfig.analysisLibrary) {
+                const div = document.createElement('div');
+                div.className = 'dimension-result';
+                div.innerHTML = `<span class="dimension-label">${dim.toUpperCase()}</span>${testConfig.analysisLibrary[dim]}`;
+                analysisContainer.appendChild(div);
+            }
+
+            // Render Chart inside the template
+            const ctx = document.getElementById('pdf-radar-chart').getContext('2d');
+            if (window.pdfChartInstance) window.pdfChartInstance.destroy();
+            window.pdfChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Growth', 'Security', 'Social', 'Logic'],
+                    datasets: [{
+                        label: 'Your Profile',
+                        data: [totals.growth, totals.security, totals.social, totals.logic],
+                        backgroundColor: 'rgba(67, 44, 110, 0.2)',
+                        borderColor: '#432c6e',
+                        pointBackgroundColor: '#432c6e'
+                    }]
+                },
+                options: { 
+                    maintainAspectRatio: false,
+                    scales: { r: { beginAtZero: true } }
+                }
+            });
+
+            // Use a small timeout to ensure Chart.js finishes rendering before PDF capture
+            setTimeout(() => {
+                const target = document.getElementById('pdf-capture-target');
+                const opt = {
+                    margin: 0,
+                    filename: `Report_${user.lname}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(target).save();
+            }, 800);
+        }
+
         function calculateScores() {
             let totals = { growth: 0, security: 0, social: 0, logic: 0 };
             answers.forEach((ansIdx, qIdx) => {
@@ -315,52 +400,6 @@
                 }
             });
             return totals;
-        }
-
-        function generatePDF() {
-            const totals = calculateScores();
-            document.getElementById('pdf-test-name').innerText = testConfig.title;
-            document.getElementById('pdf-name').innerText = `${user.fname} ${user.lname}`;
-            document.getElementById('pdf-age').innerText = user.age;
-            document.getElementById('pdf-date').innerText = new Date().toLocaleDateString();
-
-            const analysisDiv = document.getElementById('pdf-analysis-results');
-            analysisDiv.innerHTML = '';
-            for(let dim in testConfig.analysisLibrary) {
-                const box = document.createElement('div');
-                box.className = 'dimension-box';
-                box.innerHTML = `<div class="dimension-title">${dim.toUpperCase()}</div><div>${testConfig.analysisLibrary[dim]}</div>`;
-                analysisDiv.appendChild(box);
-            }
-
-            const ctx = document.getElementById('pdfChart').getContext('2d');
-            if (window.myChart) window.myChart.destroy();
-            window.myChart = new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: ['Growth', 'Security', 'Social', 'Logic'],
-                    datasets: [{
-                        label: 'Profile',
-                        data: [totals.growth, totals.security, totals.social, totals.logic],
-                        backgroundColor: 'rgba(67, 44, 110, 0.2)',
-                        borderColor: '#432c6e',
-                        pointBackgroundColor: '#432c6e'
-                    }]
-                },
-                options: { maintainAspectRatio: false }
-            });
-
-            setTimeout(() => {
-                const element = document.getElementById('pdf-export-area');
-                const opt = {
-                    margin: 0,
-                    filename: `Report_${user.lname}.pdf`,
-                    image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, useCORS: true },
-                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-                };
-                html2pdf().set(opt).from(element).save();
-            }, 600);
         }
     </script>
 </body>

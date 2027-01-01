@@ -127,7 +127,7 @@
             <h1 id="display-title">Core Values Assessment</h1>
         </div>
         <div class="intro-text">
-            Please enter your details to begin the assessment. This test will help identify your fundamental life drivers.
+            Welcome to the Core Values Assessment. Please enter your details below to begin.
         </div>
         <div class="user-info-form">
             <input type="text" id="fname" placeholder="First Name" required>
@@ -153,78 +153,39 @@
 </div>
 
 <script>
-    // --- CONFIGURATION ---
     const testTitle = "Core Values Assessment";
     document.title = testTitle;
     document.getElementById('display-title').innerText = testTitle;
 
-    // --- QUESTIONS & SCORING LOGIC ---
-    // Each option now has a 'score' value.
+    // --- QUESTIONS (15 Questions, Original Content, added Scores) ---
     const questions = [
-        {
-            q: "When making a major life decision, what is your primary driver?",
-            options: [
-                { text: "Logic and objective facts", score: 3 },
-                { text: "Personal intuition and feelings", score: 2 },
-                { text: "Social impact and how it affects others", score: 1 },
-                { text: "Tradition and proven methods", score: 0 }
-            ]
-        },
-        {
-            q: "In a crisis, how do you typically respond?",
-            options: [
-                { text: "Stay calm and analyze the situation", score: 3 },
-                { text: "Act quickly to solve the immediate problem", score: 2 },
-                { text: "Seek support from people I trust", score: 1 },
-                { text: "Feel overwhelmed and wait for guidance", score: 0 }
-            ]
-        },
-        {
-            q: "How much do you value stability over change?",
-            options: [
-                { text: "I strongly prefer stability and routine", score: 0 },
-                { text: "I like some routine but embrace change", score: 1 },
-                { text: "I am comfortable with frequent changes", score: 2 },
-                { text: "I actively seek out new challenges", score: 3 }
-            ]
-        },
-        {
-            q: "How do you approach new environments?",
-            options: [
-                { text: "Observe first, then participate", score: 1 },
-                { text: "Jump in and experience immediately", score: 3 },
-                { text: "Wait for an invitation", score: 0 },
-                { text: "Analyze the structure of the environment", score: 2 }
-            ]
-        },
-        {
-            q: "Which best describes your relationship with risk?",
-            options: [
-                { text: "I avoid it at all costs", score: 0 },
-                { text: "I take calculated risks", score: 2 },
-                { text: "I love high-stakes excitement", score: 3 },
-                { text: "I only take risks when necessary", score: 1 }
-            ]
-        }
+        { q: "1. What drives your daily decisions the most?", options: [{text: "Personal growth and learning", score: 3}, {text: "Security and stability", score: 1}, {text: "Helping and connecting with others", score: 2}, {text: "Achieving high status and success", score: 3}] },
+        { q: "2. How do you handle unexpected changes in your life?", options: [{text: "Adapt quickly and see it as an adventure", score: 3}, {text: "Feel anxious but try to cope", score: 1}, {text: "Seek support from loved ones", score: 2}, {text: "Analyze how it affects my long-term goals", score: 2}] },
+        { q: "3. Which environment helps you thrive best?", options: [{text: "A quiet, creative space", score: 3}, {text: "A structured, predictable workplace", score: 1}, {text: "A warm, collaborative community", score: 2}, {text: "A fast-paced, competitive arena", score: 3}] },
+        { q: "4. What is your primary definition of success?", options: [{text: "Inner peace and self-fulfillment", score: 3}, {text: "Financial and physical security", score: 1}, {text: "Strong, meaningful relationships", score: 2}, {text: "Recognition and leadership", score: 3}] },
+        { q: "5. When facing a moral dilemma, you usually rely on:", options: [{text: "My intuition and personal ethics", score: 3}, {text: "Established rules and laws", score: 1}, {text: "How it impacts people around me", score: 2}, {text: "Logical outcome and efficiency", score: 3}] },
+        { q: "6. How do you spend your ideal free time?", options: [{text: "Reading, learning, or exploring new ideas", score: 3}, {text: "Relaxing at home in comfort", score: 1}, {text: "Socializing with friends and family", score: 2}, {text: "Working on ambitious side projects", score: 3}] },
+        { q: "7. What frustrates you the most in others?", options: [{text: "Ignorance and closed-mindedness", score: 3}, {text: "Chaos and unpredictability", score: 1}, {text: "Coldness and lack of empathy", score: 2}, {text: "Incompetence and laziness", score: 3}] },
+        { q: "8. How do you approach long-term planning?", options: [{text: "Keep options open for flexibility", score: 3}, {text: "Create a secure, reliable roadmap", score: 1}, {text: "Focus on collective harmony and goals", score: 2}, {text: "Set aggressive milestones and targets", score: 3}] },
+        { q: "9. What motivates you when you feel down?", options: [{text: "Discovering new perspectives", score: 3}, {text: "Returning to familiar comforts", score: 1}, {text: "Talking to someone I trust", score: 2}, {text: "Reminding myself of my ultimate goal", score: 3}] },
+        { q: "10. How do you value material possessions?", options: [{text: "Tools for expression and growth", score: 3}, {text: "Means of safety and survival", score: 1}, {text: "Shared items to enjoy with others", score: 2}, {text: "Symbols of achievement", score: 3}] },
+        { q: "11. What is your approach to teamwork?", options: [{text: "I prefer independent creative freedom", score: 3}, {text: "I respect hierarchy and clear roles", score: 1}, {text: "I focus on team bonding and support", score: 2}, {text: "I like to take charge and lead", score: 3}] },
+        { q: "12. How do you handle criticism?", options: [{text: "Reflect on it objectively for growth", score: 3}, {text: "Take it personally and feel defensive", score: 1}, {text: "Worry about what they think of me", score: 2}, {text: "Use it as fuel to prove myself", score: 3}] },
+        { q: "13. What is your core priority in relationships?", options: [{text: "Mutual intellectual stimulation", score: 3}, {text: "Loyalty and steadfast support", score: 1}, {text: "Deep emotional intimacy", score: 2}, {text: "Mutual respect and ambition", score: 3}] },
+        { q: "14. How do you view risk-taking?", options: [{text: "Necessary for true discovery", score: 3}, {text: "Dangerous and to be avoided", score: 1}, {text: "Worthwhile only if loved ones are safe", score: 2}, {text: "A calculated path to high rewards", score: 3}] },
+        { q: "15. What legacy do you hope to leave behind?", options: [{text: "Knowledge, inspiration, or art", score: 3}, {text: "A stable, secure foundation for family", score: 1}, {text: "Love, kindness, and community impact", score: 2}, {text: "Major accomplishments and innovation", score: 3}] }
     ];
 
     let currentPage = 0;
-    const questionsPerPage = 5; // Restored to 5 questions per page
+    const questionsPerPage = 5; 
     let userAnswers = new Array(questions.length).fill(null);
     let userData = {};
-
-    // --- CORE FUNCTIONS ---
 
     function startTest() {
         const fname = document.getElementById('fname').value;
         const lname = document.getElementById('lname').value;
         const age = document.getElementById('age').value;
-
-        if (!fname || !lname || !age) {
-            alert("Please fill in all fields.");
-            return;
-        }
-
+        if (!fname || !lname || !age) { alert("Please fill all fields."); return; }
         userData = { fname, lname, age };
         document.getElementById('info-section').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
@@ -234,7 +195,6 @@
     function renderQuestions() {
         const wrapper = document.getElementById('questions-wrapper');
         wrapper.innerHTML = '';
-
         const start = currentPage * questionsPerPage;
         const end = Math.min(start + questionsPerPage, questions.length);
 
@@ -242,7 +202,6 @@
             const qData = questions[i];
             const qDiv = document.createElement('div');
             qDiv.className = 'test-card';
-            
             let optionsHTML = '';
             qData.options.forEach((opt, optIdx) => {
                 const checked = userAnswers[i] === optIdx ? 'checked' : '';
@@ -250,37 +209,23 @@
                     <label class="option-label">
                         <input type="radio" name="q${i}" value="${optIdx}" ${checked} onchange="saveAnswer(${i}, ${optIdx})">
                         ${opt.text}
-                    </label>
-                `;
+                    </label>`;
             });
-
-            qDiv.innerHTML = `
-                <div class="question-text">${i + 1}. ${qData.q}</div>
-                <div class="options-container">${optionsHTML}</div>
-            `;
+            qDiv.innerHTML = `<div class="question-text">${qData.q}</div><div class="options-container">${optionsHTML}</div>`;
             wrapper.appendChild(qDiv);
         }
-
         document.getElementById('prevBtn').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
         document.getElementById('nextBtn').innerText = (end === questions.length) ? 'Finish' : 'Next';
     }
 
-    function saveAnswer(qIdx, optIdx) {
-        userAnswers[qIdx] = optIdx;
-    }
+    function saveAnswer(qIdx, optIdx) { userAnswers[qIdx] = optIdx; }
 
     function nextPage() {
         const start = currentPage * questionsPerPage;
         const end = Math.min(start + questionsPerPage, questions.length);
-
-        // Validate current page answers
         for (let i = start; i < end; i++) {
-            if (userAnswers[i] === null) {
-                alert("Please select an option for all questions on this page.");
-                return;
-            }
+            if (userAnswers[i] === null) { alert("Please answer all questions on this page."); return; }
         }
-
         if (currentPage < Math.ceil(questions.length / questionsPerPage) - 1) {
             currentPage++;
             renderQuestions();
@@ -298,22 +243,17 @@
 
     function finishTest() {
         let totalScore = 0;
-        let maxPossibleScore = 0;
-
-        questions.forEach((q, qIdx) => {
-            // Calculate max possible score for normalization
-            const maxOptionScore = Math.max(...q.options.map(o => o.score));
-            maxPossibleScore += maxOptionScore;
-
-            // Sum user's score
-            if (userAnswers[qIdx] !== null) {
-                totalScore += q.options[userAnswers[qIdx]].score;
+        let maxPossible = 0;
+        questions.forEach((q, idx) => {
+            const maxQScore = Math.max(...q.options.map(o => o.score));
+            maxPossible += maxQScore;
+            if (userAnswers[idx] !== null) {
+                totalScore += q.options[userAnswers[idx]].score;
             }
         });
 
-        const ratio = totalScore / maxPossibleScore;
+        const ratio = totalScore / maxPossible;
         let analysis = "";
-
         if (ratio >= 0.7) {
             analysis = `Based on your responses, ${userData.fname}, you demonstrate highly proactive and analytical core values. You tend to seek clarity and growth through logic and direct action.`;
         } else if (ratio >= 0.4) {
@@ -328,10 +268,7 @@
         document.getElementById('analysis-text').innerText = analysis;
     }
 
-    function downloadPDF() {
-        alert("PDF Engine: In a production environment, this would generate a professional PDF for " + userData.fname);
-    }
+    function downloadPDF() { alert("PDF Engine connection coming soon."); }
 </script>
-
 </body>
 </html>

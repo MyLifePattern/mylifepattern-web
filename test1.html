@@ -92,14 +92,14 @@
             <h1 id="display-title">Core Values Assessment</h1>
         </div>
         <div class="intro-text">
-            Understand your patterns in intimacy and relationships. To receive an accurate and personalized analysis, please enter your details below and answer the questions as honestly as possible.
+            Understand your core patterns in life and decision-making. To receive an accurate and personalized analysis, please enter your details below and answer the questions as honestly as possible.
             <br><br>
             <strong>Instructions:</strong>
             <ul>
                 <li>Enter your First Name, Last Name, and Age.</li>
                 <li>Click "Start Test" to begin the assessment.</li>
                 <li>Answer all questions before proceeding to the next page.</li>
-                <li>Once finished, click "Finish" to see your results.</li>
+                <li>Once finished, click "Finish" to see your professional psychological breakdown.</li>
             </ul>
         </div>
         <div class="user-info-form">
@@ -132,12 +132,6 @@
     document.title = testTitle;
     document.getElementById('display-title').innerText = testTitle;
 
-    /**
-     * DATA STRUCTURE:
-     * Each option carries:
-     * - text: The visible text
-     * - scores: An object mapping dimensions to weight (0.0 to 1.0)
-     */
     const questions = [
         { q: "1. What drives your daily decisions the most?", options: [
             {text: "Personal growth and learning", scores: {growth: 1, logic: 0.5, security: 0}},
@@ -297,7 +291,6 @@
     }
 
     function finishTest() {
-        // --- MULTI-DIMENSIONAL ANALYSIS ENGINE ---
         const totals = { growth: 0, security: 0, social: 0, logic: 0 };
         
         questions.forEach((q, idx) => {
@@ -307,49 +300,62 @@
             }
         });
 
-        // Find the dominant dimension
-        let dominant = Object.keys(totals).reduce((a, b) => totals[a] > totals[b] ? a : b);
-        
-        // Generate intelligent analysis text based on dominant dimension and secondary dimensions
-        let analysis = "";
-        if (dominant === 'growth') {
-            analysis = `Your profile indicates a high drive for <strong>Personal Growth and Discovery</strong>. You tend to view life through the lens of expansion, seeking new challenges and intellectual stimulation. Your approach to core values is centered on evolution rather than mere maintenance.`;
-        } else if (dominant === 'security') {
-            analysis = `Your profile suggests a strong foundation in <strong>Stability and Security</strong>. You prioritize predictability, safety, and establishing a reliable environment. This value system allows you to provide a steady ground for yourself and those around you.`;
-        } else if (dominant === 'social') {
-            analysis = `Your profile highlights a deep emphasis on <strong>Social Connection and Empathy</strong>. Your values are strongly oriented toward the impact you have on others and the quality of your relational bonds. You thrive in communal and supportive environments.`;
-        } else if (dominant === 'logic') {
-            analysis = `Your profile reflects a preference for <strong>Logic, Structure, and Efficiency</strong>. You approach life and decisions with a highly analytical mindset, valuing clarity, objective truth, and systematic progress.`;
-        }
-
-        // Add a secondary nuance if there's a significant second dimension
+        // Sort dimensions to find primary and secondary traits
         const sortedDims = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+        const dominant = sortedDims[0][0];
         const secondary = sortedDims[1][0];
-        if (secondary !== dominant && totals[secondary] > 0) {
-            if (secondary === 'logic' && dominant === 'growth') {
-                analysis += `<br><br>Furthermore, you balance this exploration with a strong analytical capacity, allowing you to learn in a structured way.`;
-            } else if (secondary === 'security' && dominant === 'growth') {
-                analysis += `<br><br>While you pursue growth, you maintain a practical awareness of the need for stability.`;
-            } else if (secondary === 'social' && dominant === 'growth') {
-                analysis += `<br><br>Your drive for growth is often tempered by a genuine concern for human connection.`;
+
+        // Comprehensive Dynamic Analysis Dictionary
+        const analysisBank = {
+            growth: {
+                title: "The Explorer of Growth & Self-Actualization",
+                text: "Your core driver is personal expansion, continuous learning, and transcending current limitations. You view life as an open canvas for discovery rather than a fixed path."
+            },
+            security: {
+                title: "The Anchor of Stability & Safety",
+                text: "Your core driver is establishing a reliable, secure, and predictable foundation. You value peace of mind, emotional and structural consistency, and protecting what matters most."
+            },
+            social: {
+                title: "The Connector of Hearts & Communities",
+                text: "Your core driver is deep human connection, empathy, and collective well-being. You measure success through the quality of your relationships and your positive impact on others."
+            },
+            logic: {
+                title: "The Architect of Structure & Efficiency",
+                text: "Your core driver is objective truth, strategic planning, and rational problem-solving. You approach life with clarity, analytical rigor, and a focus on systemic progress."
             }
-        }
+        };
+
+        const secondaryModifiers = {
+            growth: " When combined with your secondary inclinations, you seamlessly blend vision with adaptability.",
+            security: " This is balanced by a prudent regard for stability and calculated caution.",
+            social: " Your analytical or growth pursuits are always grounded by a deep awareness of human resonance.",
+            logic: " You ground your core tendencies with structured frameworks and sharp analytical oversight."
+        };
+
+        let finalAnalysisHTML = `<h3>Profile Type: ${analysisBank[dominant].title} (${userData.fname} ${userData.lname}, Age: ${userData.age})</h3><br>`;
+        finalAnalysisHTML += `<p>${analysisBank[dominant].text}</p>`;
+        finalAnalysisHTML += `<p>${secondaryModifiers[secondary]}</p>`;
+        
+        // Score breakdown for professional touch
+        finalAnalysisHTML += `<br><hr style="border:0; border-top:1px solid rgba(255,255,255,0.2); margin:15px 0;">`;
+        finalAnalysisHTML += `<p style="font-size: 0.95rem; opacity: 0.8;"><strong>Core Dimension Scores:</strong> Growth: ${totals.growth.toFixed(1)} | Security: ${totals.security.toFixed(1)} | Social: ${totals.social.toFixed(1)} | Logic: ${totals.logic.toFixed(1)}</p>`;
 
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('result-section').style.display = 'block';
-        document.getElementById('analysis-text').innerHTML = analysis;
+        document.getElementById('analysis-text').innerHTML = finalAnalysisHTML;
         
-        // Store data for PDF generator
         window.lastTestResult = {
             user: userData,
             dimensions: totals,
-            analysis: analysis
+            primaryTrait: dominant,
+            secondaryTrait: secondary,
+            analysisHtml: finalAnalysisHTML
         };
     }
 
     function downloadPDF() {
         if (window.lastTestResult) {
-            alert(`PDF Generator Ready!\nUser: ${window.lastTestResult.user.fname}\nDominant Profile: ${Object.keys(window.lastTestResult.dimensions).sort((a,b) => window.lastTestResult.dimensions[b] - window.lastTestResult.dimensions[a])[0]}`);
+            alert(`Ready for PDF Export Engine!\nUser: ${window.lastTestResult.user.fname} ${window.lastTestResult.user.lname}\nPrimary Profile: ${window.lastTestResult.primaryTrait.toUpperCase()}`);
         }
     }
 </script>

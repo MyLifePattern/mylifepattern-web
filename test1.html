@@ -40,13 +40,13 @@
             background: rgba(0, 0, 0, 0.2);
             padding: 25px;
             border-radius: 15px;
+            display: block; /* Ensure visibility */
         }
 
         .intro-text strong { color: var(--accent-color); }
         .intro-text ul { margin-left: 20px; margin-top: 10px; }
 
-        .user-info-form { display: flex; flex-direction: column; gap: 15px; }
-        /* UPDATED: Inputs are now solid white with dark text for better readability */
+        .user-info-form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
         .user-info-form input {
             padding: 12px; 
             border-radius: 8px; 
@@ -83,11 +83,55 @@
         .btn-start, .btn-finish, .btn-next { background: var(--button-next); color: white; }
         .btn-prev { background: var(--button-prev); color: white; }
 
-        #quiz-section, #result-section { display: none; }
+        #quiz-section, #result-section { display: none; width: 100%; }
         #result-section { text-align: center; background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 20px; }
         #analysis-text { margin: 20px 0; line-height: 1.8; font-size: 1.1rem; text-align: left; }
         .btn-download { background: #007bff; color: white; margin-top: 20px; }
-    </dav>
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- INFO SECTION -->
+    <div id="info-section">
+        <div class="category-header">
+            <h1 id="display-title">Core Values Assessment</h1>
+        </div>
+        <div class="intro-text">
+            Understand your core patterns in life and decision-making. To receive an accurate and personalized analysis, please enter your details below and answer the questions as honestly as possible.
+            <br><br>
+            <strong>Instructions:</strong>
+            <ul>
+                <li>Enter your First Name, Last Name, and Age.</li>
+                <li>Click "Start Test" to begin the assessment.</li>
+                <li>Answer all questions before proceeding to the next page.</li>
+                <li>Once finished, click "Finish" to see your professional psychological breakdown.</li>
+            </ul>
+        </div>
+        <div class="user-info-form">
+            <input type="text" id="fname" placeholder="First Name" required>
+            <input type="text" id="lname" placeholder="Last Name" required>
+            <input type="number" id="age" placeholder="Age" required>
+            <button class="btn-start" onclick="startTest()">Start Test</button>
+        </div>
+    </div>
+
+    <!-- QUIZ SECTION -->
+    <div id="quiz-section">
+        <div id="questions-wrapper"></div>
+        <div class="nav-buttons">
+            <button class="btn-prev" id="prevBtn" onclick="prevPage()">Previous</button>
+            <button class="btn-next" id="nextBtn" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+
+    <!-- RESULT SECTION -->
+    <div id="result-section">
+        <!-- Removed Title as per request -->
+        <div id="analysis-text"></div>
+        <button class="btn-download" onclick="downloadPDF()">Download Full Analysis (PDF)</button>
+    </div>
+</div>
 
 <script>
     const testTitle = "Core Values Assessment";
@@ -292,25 +336,22 @@
             logic: " You ground your core tendencies with structured frameworks and sharp analytical oversight."
         };
 
-        // UI UPDATE: Removed the "Psychological Profile: ..." title. 
-        // Now we only show the personalized text.
-        document.getElementById('result-title').style.display = 'none'; 
-
-        let finalAnalysisHTML = `<p>${analysisBank[dominant].text}</p>`;
-        finalAnalysisHTML += `<p>${secondaryModifiers[secondary]}</p>`;
-        
-        // Display name at the start of analysis
-        finalAnalysisHTML = `<strong style="font-size: 1.4rem; color: var(--accent-color);">${userData.fname} ${userData.lname}</strong><br><hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:20px 0;"><br>` + finalAnalysisHTML;
-
-        document.getElementById('quiz-section').style.display = 'none';
+        // UI UPDATE: Removed title and just show user name + analysis
         document.getElementById('result-section').style.display = 'block';
+        document.getElementById('quiz-section').style.display = 'none';
+
+        let finalAnalysisHTML = `<strong style="font-size: 1.5rem; color: var(--accent-color); display: block; margin-bottom: 10px;">${userData.fname} ${userData.lname}</strong>`;
+        finalAnalysisHTML += `<hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:15px 0;"><br>`;
+        finalAnalysisHTML += `<p>${analysisBank[dominant].text}</p>`;
+        finalAnalysisHTML += `<p>${secondaryModifiers[secondary]}</p>`;
+
         document.getElementById('analysis-text').innerHTML = finalAnalysisHTML;
         
         // Data kept for PDF engine
         window.lastTestResult = {
             user: userData,
             dimensions: totals,
-            primaryTitle: analysisBank[dominant].title, // Kept for PDF
+            primaryTitle: analysisBank[dominant].title, 
             primaryTrait: dominant,
             secondaryTrait: secondary,
             analysisHtml: finalAnalysisHTML
